@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<div>
+<div class="eyebrow">Desktop app · free</div>
+<h1>Make every coding agent faster and cheaper, from its own telemetry.</h1>
+<p class="lede">Harness hub reads the session records Claude Code, Codex and OpenCode already keep: tokens, cache hits, cost and time. It finds where they go to waste, tests a fix, and keeps only what the numbers prove. It runs on your machine; nothing leaves it.</p>
+<div class="download">
+<a class="btn btn-primary" href="/download/" data-os-button><span aria-hidden="true">↓</span><span data-os-label>See all downloads</span></a>
+<a href="/download/">Other systems</a>
+</div>
+<p class="fine">v0.1.2 · December 3, 2026 · <span data-os-fine>Desktop app for Windows, macOS and Linux</span> · <a href="/releases/">Release notes</a> · <a href="/license/">License</a></p>
+</div>
+<div class="shot glass"><img src="/images/hero-deck.webp" alt="The Atlas view of one project: six agents on Claude Code, Codex and OpenCode work on the goal &quot;Ship report export in 1.4&quot;." loading="lazy"></div>
+</section>
+<section>
+<h2>From session telemetry to a measured gain</h2>
+<ol class="loop glass">
+<li><strong>Measure</strong>Every session&#39;s tokens, cache, cost and time, per host and model.</li>
+<li><strong>Find</strong>Where they leak: oversized prompts, uncached prefixes, long tool output.</li>
+<li><strong>Test</strong>Try a change on your own tasks, within a budget you set.</li>
+<li><strong>Keep</strong>Apply it only when quality holds and the saving is real.</li>
+</ol>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Measure</span><h3>Every session, measured</h3><p>Open any session and see what it costs while it runs. Read from the records your tools already write: no proxy, no extra calls.</p></div>
+<div class="row-media two"><img src="/images/telemetry-full.webp" alt="The Standard workspace with the perf analyst&#39;s session open and its Details column: context use, cache reads and the token breakdown." loading="lazy"><img src="/images/telemetry-details.webp" alt="The Details column for one session: context window use, the compaction threshold, cache reads and the token breakdown by kind." loading="lazy"></div>
+<ul class="callouts"><li><strong>Context and window</strong>How much of the model&#39;s window the session holds, and where compaction starts.</li><li><strong>Host, provider and model</strong>What the agent is doing, on which host, provider and model, read together.</li><li><strong>Cost and cache</strong>Cost so far at API list price, and the share of input read from cache.</li><li><strong>Where tokens went</strong>Cache reads, input and output for the whole session.</li></ul>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Find</span><h3>Waste, found and sized</h3><p>The hub reads your past sessions and names what leaks, with a ceiling on what fixing it could save, before you spend anything.</p></div>
+<div class="row-media"><img src="/images/waste.webp" alt="Health&#39;s waste check: the ceiling each lever could save, read from the hosts&#39; own transcripts over the last 14 days." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Test and keep</span><h3>Evidence-based optimizations</h3><p>The Brain proposes routing, context and skill changes with the experiment results behind each, tests them on your own tasks and tracks what each one saved. Turn on autonomous monitoring and it watches your sessions on a schedule, runs the analysis itself and brings its findings to your inbox, within the budget you set. You decide what to keep.</p></div>
+<div class="panels"><div class="panel-col"><figure class="panel wide"><img src="/images/ev-experiments.webp" alt="Health&#39;s recommendations: each names its lever, the experiment that decided it on your setup and the measured change with its interval." loading="lazy"><figcaption><strong>Evidence, sorted by what it settles</strong> Each experiment is filed as a clear effect, no difference or not settled yet, with its cost change and interval.</figcaption></figure><figure class="panel"><img src="/images/ev-changelog.webp" alt="The Evidence page: experiments grouped by clear effects, equivalence, not settled yet and smoke checks, each with its interval." loading="lazy"><figcaption><strong>Recommendations from your sessions</strong> Each names the lever it would change and the experiment behind it, then Run experiment or Apply.</figcaption></figure></div><figure class="panel tall"><img src="/images/ev-estimates.webp" alt="The Brain&#39;s functions and budget: each function&#39;s cost for one run at API list price, its basis and optional caps per window." loading="lazy"><figcaption><strong>Costs before you run</strong> Each Brain function shows its estimated cost per run at API list price, and the budget caps what it may spend.</figcaption></figure></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">See it all</span><h3>All your agents, on one floor</h3><p>Each project opens onto a work floor. Goals are lanes, and every session is a workstation: its agent at the bench, a screen above it showing the session&#39;s own chat, and a status card with its host, model, context and cache.</p></div>
+<div class="row-media"><img src="/images/work-floor.webp" alt="The goal&#39;s work floor: each agent at its bench with its host, model, task and state, running, checking or in review." loading="lazy"></div>
+<div class="row-split"><figure class="panel"><img src="/images/floor-close.webp" alt="The perf analyst on Codex with gpt-6.1-sol, inspected on the floor: its task, context, cache share and list-price cost." loading="lazy"><figcaption><strong>A screen and a status card per agent</strong> The floating screen mirrors the session&#39;s chat; the card gives host, model, context and cache hit at a glance.</figcaption></figure><figure class="panel"><img src="/images/workstation.webp" alt="The API builder&#39;s workstation on Claude Code with claude-opus-5-5: its chat, tools and context use." loading="lazy"><figcaption><strong>Open a workstation</strong> Its chat and terminal, the same view as the session in the Workspace.</figcaption></figure></div>
+<ul class="callouts"><li><strong>What needs you, first</strong>A question or a permission waiting shows on the floor and in the bar above it.</li><li><strong>Parallel work, side by side</strong>Six agents on one goal, each in its own worktree, without tab hunting.</li><li><strong>What is stuck or landing</strong>Idle stations, the work and review docks and the landing queue are in view.</li><li><strong>One click into a session</strong>Open a workstation for its chat and terminal.</li></ul>
+</section>
+<div class="reqs glass"><span><strong>Needs</strong> one of Claude Code, Codex or OpenCode</span><span><strong>Windows</strong> 10 or 11; tools in Windows or WSL</span><span><strong>macOS</strong> 13 or later, Apple Silicon</span><span><strong>Linux</strong> x86-64 AppImage or .deb</span></div>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.2</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+<script type="application/json" id="os-data">{"windows":{"button":"Download for Windows","fine":"Windows 10 or 11, 64-bit","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.2/Harness.hub_0.1.2_x64-setup.exe"},"mac":{"button":"Download for macOS","fine":"macOS 13+, Apple Silicon","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.2/Harness.hub_0.1.2_aarch64.dmg"},"linux":{"button":"Download for Linux","fine":"AppImage, x86-64","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.2/Harness.hub_0.1.2_amd64.AppImage"},"other":{"button":"See all downloads","fine":"Desktop app for Windows, macOS and Linux","url":"/download/"}}</script>
+<script src="/os.js" defer></script>
+</body>
+</html>
