@@ -1,0 +1,271 @@
+/* Design tokens for the hub app and the dashboard (hub feedback D3, D6).
+   Both stylesheets import this one file: the hub serves it at
+   /ui/tokens.css and the dashboard at tokens.css beside app.css. Change a
+   colour, radius or spacing here, never in a view's stylesheet.
+
+   Dark mode follows the system unless the header's theme button sets
+   data-theme on <html>; the dark values are declared for both. */
+
+/* ---------------------------------------------- surfaces, text, status */
+
+:root {
+  --bg: #f5f6f8;
+  --panel: #ffffff;
+  --panel-2: #f8f9fb;
+  --hover: #f0f2f5;
+  --fg: #15171c;
+  --fg-2: #3c414b;
+  --muted: #646b78;
+  --subtle: #686f7c;
+  --border: #e4e7ec;
+  --border-strong: #cfd4dc;
+  --accent: #2f62e0;
+  --accent-hover: #234fbf;
+  --accent-fg: #ffffff;
+  --accent-soft: #ebf0fd;
+  --ok: #16803c;
+  --warn: #a35a00;
+  --bad: #c42b2b;
+  --bad-fg: #ffffff;
+  --ring: rgba(47, 98, 224, 0.28);
+  --shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+  --shadow-lg: 0 12px 32px rgba(16, 24, 40, 0.18);
+  /* Chart chrome and categorical slots, in fixed order (dataviz palette). */
+  --chart-surface: #ffffff;
+  --grid: #e8eaee;
+  --baseline: #c3c8d0;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --chart-1: var(--series-1);
+  --chart-2: #86b6ef;
+  --chart-3: var(--series-8);
+  /* Severity: one ordinal ramp, critical to info (security review D8).
+     Validated with the dataviz validator's --ordinal checks in both themes;
+     the heatmap steps and their label inks reuse it. new and fixed are the
+     diverging pair (red and blue poles), not status colours. */
+  --sev-critical: #8f1d24;
+  --sev-high: #b82f33;
+  --sev-medium: #d4585a;
+  --sev-low: #e58183;
+  --sev-info: #eca3a4;
+  --heat-1: var(--sev-info);
+  --heat-2: var(--sev-medium);
+  --heat-3: var(--sev-high);
+  --heat-4: var(--sev-critical);
+  --heat-ink-1: #15171c;
+  --heat-ink-2: #15171c;
+  --heat-ink-3: #ffffff;
+  --heat-ink-4: #ffffff;
+  --new: #d03b3b;
+  --fixed: #2a78d6;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --gap: 16px;
+  --rail: 232px;
+  color-scheme: light;
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1014;
+    --panel: #161920;
+    --panel-2: #1b1f27;
+    --hover: #222731;
+    --fg: #e8eaef;
+    --fg-2: #c6cad3;
+    --muted: #9ba2af;
+    --subtle: #8a919e;
+    --border: #272c35;
+    --border-strong: #363c47;
+    --accent: #6f9bff;
+    --accent-hover: #8daeff;
+    --accent-fg: #0b1020;
+    --accent-soft: #1b2741;
+    --ok: #58cf86;
+    --warn: #f0b54a;
+    --bad: #ff8178;
+    --bad-fg: #1b1f27;
+    --ring: rgba(111, 155, 255, 0.35);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    --chart-surface: #161920;
+    --grid: #262a33;
+    --baseline: #3a404b;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #0ca30c;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+    --chart-2: #1c5cab;
+    --sev-critical: #f9bcb9;
+    --sev-high: #ee8f8c;
+    --sev-medium: #d86a69;
+    --sev-low: #b04a4c;
+    --sev-info: #8a3a3d;
+    --heat-ink-1: #ffffff;
+    --heat-ink-2: #15171c;
+    --heat-ink-3: #15171c;
+    --heat-ink-4: #15171c;
+    --new: #e66767;
+    --fixed: #3987e5;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --bg: #0e1014;
+  --panel: #161920;
+  --panel-2: #1b1f27;
+  --hover: #222731;
+  --fg: #e8eaef;
+  --fg-2: #c6cad3;
+  --muted: #9ba2af;
+  --subtle: #8a919e;
+  --border: #272c35;
+  --border-strong: #363c47;
+  --accent: #6f9bff;
+  --accent-hover: #8daeff;
+  --accent-fg: #0b1020;
+  --accent-soft: #1b2741;
+  --ok: #58cf86;
+  --warn: #f0b54a;
+  --bad: #ff8178;
+  --bad-fg: #1b1f27;
+  --ring: rgba(111, 155, 255, 0.35);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+  --chart-surface: #161920;
+  --grid: #262a33;
+  --baseline: #3a404b;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #0ca30c;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --chart-2: #1c5cab;
+  --sev-critical: #f9bcb9;
+  --sev-high: #ee8f8c;
+  --sev-medium: #d86a69;
+  --sev-low: #b04a4c;
+  --sev-info: #8a3a3d;
+  --heat-ink-1: #ffffff;
+  --heat-ink-2: #15171c;
+  --heat-ink-3: #15171c;
+  --heat-ink-4: #15171c;
+  --new: #e66767;
+  --fixed: #3987e5;
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------- host colours */
+
+/* Study 703fa73c: opaque reading surfaces; teal marks selection, amber
+   marks values. Keep the dark severity ramp and categorical chart slots. */
+:root[data-theme="atlas"] {
+  --bg: #0b1921;
+  --panel: #112630;
+  --panel-2: #193440;
+  --hover: #22434e;
+  --fg: #edf5f1;
+  --fg-2: #c9dbdb;
+  --muted: #a5bdc0;
+  --subtle: #9bb2b6;
+  --border: #34515d;
+  --border-strong: #65858d;
+  --accent: #83ddd4;
+  --accent-hover: #abefe7;
+  --accent-fg: #0b1921;
+  --accent-soft: #1d4447;
+  --ok: #a5ddb5;
+  --warn: #f0ca84;
+  --bad: #ffa8a0;
+  --file-value: var(--warn);
+  --ring: rgb(131 221 212 / 48%);
+  --chart-surface: var(--panel);
+  --grid: var(--border);
+  --baseline: var(--border-strong);
+  --series-1: var(--accent);
+  --chart-2: #579ca4;
+  --atlas-glass-accent: var(--accent);
+  --atlas-glass-panel: var(--panel);
+  --atlas-glass-bg: var(--bg);
+  --atlas-glass-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --host-claude: #c4622d;
+  --host-codex: #2f62e0;
+  --host-opencode: #1f8a5b;
+  --host-grok: #7b5cf0;
+  --host-other: #8a8f98;
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --host-claude: #e8875a;
+    --host-codex: #6f9bff;
+    --host-opencode: #4cc68e;
+    --host-grok: #a993ff;
+    --host-other: #9aa0aa;
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --host-claude: #e8875a;
+  --host-codex: #6f9bff;
+  --host-opencode: #4cc68e;
+  --host-grok: #a993ff;
+  --host-other: #9aa0aa;
+}
+
+/* ------------------------------------------- map layers and the grid */
+
+:root {
+  --hue-brain: #27324a;
+  --hue-work: #2563eb;
+  --hue-hosts: #7c3aed;
+  --hue-models: #0d9488;
+  --hue-insights: #b45309;
+  --hue-memory: #be185d;
+  --hue-system: #475569;
+  --map-grid: rgba(40, 60, 100, 0.06);
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --hue-brain: #dfe6ff;
+    --hue-work: #5b9cff;
+    --hue-hosts: #a78bfa;
+    --hue-models: #2dd4bf;
+    --hue-insights: #f5b84a;
+    --hue-memory: #f472b6;
+    --hue-system: #94a3b8;
+    --map-grid: rgba(140, 160, 200, 0.07);
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --hue-brain: #dfe6ff;
+  --hue-work: #5b9cff;
+  --hue-hosts: #a78bfa;
+  --hue-models: #2dd4bf;
+  --hue-insights: #f5b84a;
+  --hue-memory: #f472b6;
+  --hue-system: #94a3b8;
+  --map-grid: rgba(140, 160, 200, 0.07);
+}

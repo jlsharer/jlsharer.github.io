@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness guide · Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/tours/">Tours</a><a href="/guide/" aria-current="page">Guide</a><a href="/resources/">Resources</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<section class="guide-head">
+<div class="eyebrow">Guide · concepts first, evidence where it exists</div>
+<h1>Context and harness engineering, from the ground up</h1>
+<p class="lede">How a coding agent works, why its context window decides both what it costs and how well it does, and the techniques that get the most from any agent. No background needed: each slide builds on the one before it.</p>
+</section>
+<nav class="guide-parts" aria-label="Parts of the guide"><ol><li><a href="#start" data-part-link="start">Start here</a></li><li><a href="#model" data-part-link="concepts">Core concepts</a></li><li><a href="#moves" data-part-link="context">Context techniques</a></li><li><a href="#delegation" data-part-link="harness">Harness techniques</a></li><li><a href="#noise" data-part-link="measure">Measure it</a></li><li><a href="#principles" data-part-link="together">Put it together</a></li></ol></nav>
+<div class="deck" data-deck>
+<section class="slide glass" id="start" data-part="start" aria-labelledby="start-title">
+<div class="slide-head">
+<span class="kicker">Start here</span>
+<span class="slide-number">1 / 33</span>
+</div>
+<h2 id="start-title" tabindex="-1">An agent is a model inside a harness</h2>
+<p class="slide-text">A coding agent is two things. The <strong>model</strong> reads text and writes text. The <strong>harness</strong> is the program around it: it decides what the model is sent, runs the tools the model asks for and keeps the session going. The same model in a better harness does better work for less.</p>
+<figure class="viz"><figcaption>Every agent, whatever its name, has these three parts</figcaption><ol class="flow"><li><strong>You</strong><span>A request in plain words</span></li><li><strong>Harness</strong><span>Builds the context, runs the tools</span></li><li><strong>Model</strong><span>Reads the context, decides the next step</span></li></ol></figure>
+<p class="takeaway"><strong>Context engineering</strong> is choosing what the model reads. <strong>Harness engineering</strong> is shaping the program around it. This guide teaches both.</p>
+</section>
+<section class="slide glass" id="map" data-part="start" aria-labelledby="map-title">
+<div class="slide-head">
+<span class="kicker">Start here</span>
+<span class="slide-number">2 / 33</span>
+</div>
+<h2 id="map-title" tabindex="-1">What you will learn</h2>
+<p class="slide-text">Six parts. Each one needs only the parts before it.</p>
+<ol class="guide-steps"><li><strong><a href="#model">Core concepts</a></strong>The context window, the agent loop, why every turn is paid for again, the cache and compaction.</li><li><strong><a href="#moves">Context techniques</a></strong>Keeping the window small, stable and full of the right things.</li><li><strong><a href="#delegation">Harness techniques</a></strong>Helper agents, model choice, hooks and letting the agent check its own work.</li><li><strong><a href="#noise">Measure it</a></strong>How to tell a real improvement from chance, and what failed when tested.</li><li><strong><a href="#principles">Put it together</a></strong>Six principles and a checklist you can apply to any agent today.</li></ol>
+</section>
+<section class="slide glass" id="model" data-part="concepts" aria-labelledby="model-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">3 / 33</span>
+</div>
+<h2 id="model-title" tabindex="-1">A model knows only what it is sent</h2>
+<p class="slide-text">A language model has no memory between requests. Each time it answers, it reads one block of text from start to end and writes what comes next. That block is the <strong>context window</strong>. If something is not in the window, then for the model it does not exist.</p>
+<div class="compare"><div class="compare-side" data-tone="ok"><h3>In the window, so the model knows it</h3><ul><li>The instructions it was given</li><li>The conversation so far</li><li>Files and command output it has been shown</li></ul></div><div class="compare-side" data-tone="bad"><h3>Not in the window, so it does not exist</h3><ul><li>Yesterday&#39;s session</li><li>Files nobody opened</li><li>Rules you only said out loud</li></ul></div></div>
+<ul class="slide-points"><li>Text is counted in <strong>tokens</strong>: pieces of words. A token is about three quarters of an English word.</li><li>The window has a fixed size, and you pay for every token read and, at a higher price, every token written.</li></ul>
+<p class="takeaway">Nothing reaches the model except through the window.</p>
+</section>
+<section class="slide glass" id="loop" data-part="concepts" aria-labelledby="loop-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">4 / 33</span>
+</div>
+<h2 id="loop-title" tabindex="-1">The agent loop</h2>
+<p class="slide-text">The model cannot open a file or run a test. It can only ask. The harness does the work and reports back, in a loop that repeats until the task is done.</p>
+<figure class="viz"><ol class="flow" data-loop><li><strong>Build the window</strong><span>Instructions, tools, rules and the conversation so far</span></li><li><strong>Ask the model</strong><span>It replies with text or a tool call</span></li><li><strong>Run the tool</strong><span>Read a file, run a command, search</span></li><li><strong>Add the result</strong><span>The conversation is now longer</span></li></ol><p class="flow-loop"><span class="flow-loop-mark" aria-hidden="true">↺</span>Repeat until the task is done: often dozens of rounds for one request</p></figure>
+<p class="takeaway">One message from you starts many model requests. Everything in this guide follows from that.</p>
+</section>
+<section class="slide glass" id="window" data-part="concepts" aria-labelledby="window-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">5 / 33</span>
+</div>
+<h2 id="window-title" tabindex="-1">What is in the window</h2>
+<p class="slide-text">Open any agent&#39;s window and you find the same layers, in the same order. The top ones are there before you type a word.</p>
+<figure class="viz"><figcaption>Illustration: the layers of a context window partway through a task</figcaption><ol class="window"><li data-kind="fixed" style="flex-grow: 8"><strong>System prompt</strong><span>How the agent should behave. Written by the agent&#39;s maker.</span></li><li data-kind="fixed" style="flex-grow: 12"><strong>Tool definitions</strong><span>Every tool&#39;s name, purpose and inputs, add-ons included.</span></li><li data-kind="yours" style="flex-grow: 6"><strong>Project instructions</strong><span>Rule files, memory and the list of skills. Written by you.</span></li><li data-kind="grows" style="flex-grow: 14"><strong>Conversation</strong><span>Your messages and the model&#39;s replies.</span></li><li data-kind="grows" style="flex-grow: 30"><strong>Tool results</strong><span>File contents, command output, search results. Usually the largest part.</span></li><li data-kind="free" style="flex-grow: 30"><strong>Free space</strong><span>Room left for the rest of the task.</span></li></ol></figure>
+<p class="takeaway">The top layers ride along with every request, whether the task needs them or not. The bottom layers only grow.</p>
+</section>
+<section class="slide glass" id="baseline" data-part="concepts" aria-labelledby="baseline-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">6 / 33</span>
+</div>
+<h2 id="baseline-title" tabindex="-1">The window is not empty when you start</h2>
+<p class="slide-text">Send a first message of a few words to a popular coding agent and the request already carries thousands of tokens: the system prompt and every tool definition.</p>
+<figure class="viz"><figcaption>Tokens sent with a first message of a few words, in thousands</figcaption><ul class="bars"><li><span class="bar-label">Claude Code</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 98%"></span></span><span class="bar-value">about 23k</span></li><li><span class="bar-label">Codex</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">about 24k</span></li><li><span class="bar-label">OpenCode</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 65%"></span></span><span class="bar-value">about 15.5k</span></li></ul></figure>
+<ul class="slide-points"><li>Tool definitions alone are a third to a half of that start.</li><li>Real projects add their own rules and tools: the median start across a month of everyday sessions was about 26,000 tokens.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Captures of what each agent sends on one day, and 30 days of session records.</p>
+<p class="takeaway">Every add-on you install grows this number for every request you ever make.</p>
+</section>
+<section class="slide glass" id="hosts" data-part="concepts" aria-labelledby="hosts-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">7 / 33</span>
+</div>
+<h2 id="hosts-title" tabindex="-1">Each agent builds its start differently</h2>
+<p class="slide-text">The three agents send the same kinds of text in different places and in different proportions. That decides where your own rules land and which part of the start is yours to shrink.</p>
+<div class="guide-table"><table><thead><tr><th scope="col"></th><th scope="col">Claude Code</th><th scope="col">Codex</th><th scope="col">OpenCode</th></tr></thead><tbody><tr><th scope="row">Sent to every user</th><td>About 8k to 9k tokens, mostly tool descriptions</td><td>About 15k to 17k, mostly a long base prompt and two large tools</td><td>About 9k to 10k, half of it a tool catalog in the system prompt</td></tr><tr><th scope="row">Your rules file</th><td>A reminder in the first user message</td><td>A user message after the system text</td><td>Inside the system prompt</td></tr><tr><th scope="row">Skill and tool lists</th><td>A message after your prompt; unloaded tools by name only</td><td>Blocks in the system text</td><td>Inside the system prompt</td></tr><tr><th scope="row">Changes with the model</th><td>One section of the prompt</td><td>Most of the prompt</td><td>The prompt and the edit tools</td></tr></tbody></table></div>
+<ul class="slide-points"><li>In one captured project, setup text (rules, skill lists, plugins) was about 15k tokens on Claude Code against 8k of the agent&#39;s own.</li><li><a href="/resources/system-instructions/">Section by section, with sizes, for each agent</a>.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Captures of each agent&#39;s first request on three, five and eight models.</p>
+<p class="takeaway">The vendor&#39;s part is fixed. Measure what your setup adds on the agent you use: that is the part you can change.</p>
+</section>
+<section class="slide glass" id="resend" data-part="concepts" aria-labelledby="resend-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">8 / 33</span>
+</div>
+<h2 id="resend-title" tabindex="-1">Every turn sends the whole window again</h2>
+<p class="slide-text">This is the fact most people miss. The model keeps nothing, so on each round of the loop the harness sends everything again: the start, the whole conversation and every tool result so far. A file read on round 3 is paid for again on rounds 4, 5, 6 and every round after.</p>
+<figure class="viz"><figcaption>Illustration: what each request carries as a session goes on</figcaption><div class="columns-plot"><ol class="columns"><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 2.00%"></span></span><span class="column-label">1</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 10.00%"></span></span><span class="column-label">2</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 22.00%"></span></span><span class="column-label">3</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 34.00%"></span></span><span class="column-label">4</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 50.00%"></span></span><span class="column-label">5</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 64.00%"></span></span><span class="column-label">6</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 20.00%"></span><span class="column-part" data-series="2" style="height: 80.00%"></span></span><span class="column-label">7</span></li></ol></div><p class="column-axis">Request</p><ul class="stack-legend"><li><span class="stack-key" data-series="1" aria-hidden="true"></span>The start</li><li><span class="stack-key" data-series="2" aria-hidden="true"></span>Conversation and tool results so far</li></ul></figure>
+<ul class="slide-points"><li>What you pay for is the total area of the columns, not the last one.</li><li>In a month of real sessions the average session made about 105 requests, and a quarter of all context was old tool results being sent again.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> 30 days of session records: about 750 sessions and 79,000 requests.</p>
+<p class="takeaway">Cost grows with the length of the session, not just the size of the task. What stays in the window is what you keep paying for.</p>
+</section>
+<section class="slide glass" id="cache" data-part="concepts" aria-labelledby="cache-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">9 / 33</span>
+</div>
+<h2 id="cache-title" tabindex="-1">The prompt cache makes the resend affordable</h2>
+<p class="slide-text">Providers keep a short-lived copy of the start of your window. If the next request begins with exactly the same text, that part is read from the <strong>cache</strong> at a small fraction of the normal price. The match is exact and runs from the first token.</p>
+<figure class="viz"><figcaption>Illustration: three requests in one session</figcaption><ul class="strip"><li><span class="strip-label">Request 1</span><span class="strip-cells"><span data-state="new">System</span><span data-state="new">Tools</span><span data-state="new">Rules</span><span data-state="new">Turn 1</span></span></li><li><span class="strip-label">Request 2</span><span class="strip-cells"><span data-state="hit">System</span><span data-state="hit">Tools</span><span data-state="hit">Rules</span><span data-state="hit">Turn 1</span><span data-state="new">Turn 2</span></span></li><li><span class="strip-label">Request 3<span class="strip-note">A rule was edited mid-session</span></span><span class="strip-cells"><span data-state="hit">System</span><span data-state="hit">Tools</span><span data-state="miss">Rules</span><span data-state="miss">Turn 1</span><span data-state="miss">Turn 2</span><span data-state="new">Turn 3</span></span></li></ul><ul class="stack-legend"><li><span class="strip-key" data-state="new" aria-hidden="true"></span>New text, charged in full</li><li><span class="strip-key" data-state="hit" aria-hidden="true"></span>Same as before, read from cache</li><li><span class="strip-key" data-state="miss" aria-hidden="true"></span>After a change, charged in full again</li></ul></figure>
+<p class="takeaway">Change one character near the top and everything after it is charged in full. A stable start is the cheapest optimization there is.</p>
+</section>
+<section class="slide glass" id="cache-hosts" data-part="concepts" aria-labelledby="cache-hosts-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">10 / 33</span>
+</div>
+<h2 id="cache-hosts-title" tabindex="-1">How long the cache lives depends on the agent</h2>
+<p class="slide-text">The copy expires when it goes unused. How long that takes is chosen by the agent and its provider, not by the model, and it differs more than most people expect.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Agent</th><th scope="col">How it caches</th><th scope="col">Lifetime without use</th></tr></thead><tbody><tr><th scope="row">Claude Code, main session</th><td>Three marks: two in the system prompt, one after the session-start text</td><td>One hour</td></tr><tr><th scope="row">Claude Code, helper agent</th><td>The same three marks</td><td>Five minutes</td></tr><tr><th scope="row">OpenCode with Anthropic models</th><td>Four marks: system prompt, tools, first message</td><td>Five minutes</td></tr><tr><th scope="row">Codex, and OpenCode with OpenAI models</th><td>No marks: the provider caches by itself, steered by a cache key</td><td>Set by the provider: minutes to hours</td></tr></tbody></table></div>
+<ul class="slide-points"><li>Come back after the lifetime and the next request is charged in full, with nothing changed.</li><li>Where the cache is marked, writing it costs more than plain input (1.25 to 2 times), so a miss is worse than no cache at all.</li><li><a href="/resources/prompt-cache/">What each agent sends, the providers&#39; rules and what breaks the cache</a>.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> The cache settings recorded in captures of each agent&#39;s requests, and the providers&#39; published caching rules.</p>
+<p class="takeaway">Know your agent&#39;s lifetime. After a longer break, a fresh and smaller session can cost less than resuming a large one.</p>
+</section>
+<section class="slide glass" id="money" data-part="concepts" aria-labelledby="money-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">11 / 33</span>
+</div>
+<h2 id="money-title" tabindex="-1">Where the money goes</h2>
+<p class="slide-text">Put the last three slides together and the bill makes sense. The model&#39;s own writing is a small part of it. Most of the cost is reading: the same context, again and again.</p>
+<figure class="viz"><figcaption>Share of cost by kind of token, at list prices</figcaption><div class="stack" aria-hidden="true"><span class="stack-part" data-series="1" style="width: 55.00%"></span><span class="stack-part" data-series="2" style="width: 23.00%"></span><span class="stack-part" data-series="3" style="width: 11.00%"></span><span class="stack-part" data-series="4" style="width: 11.00%"></span></div><ul class="stack-legend"><li><span class="stack-key" data-series="1" aria-hidden="true"></span><strong>55%</strong> Reading from cache</li><li><span class="stack-key" data-series="2" aria-hidden="true"></span><strong>23%</strong> Reading new input</li><li><span class="stack-key" data-series="3" aria-hidden="true"></span><strong>11%</strong> Writing output</li><li><span class="stack-key" data-series="4" aria-hidden="true"></span><strong>11%</strong> Saving to cache</li></ul></figure>
+<p class="slide-source"><strong>Measured:</strong> 30 days of session records across three coding agents, weighted by list price.</p>
+<p class="takeaway">Nine tenths of cost is context. Asking for shorter answers saves little; managing what the model reads saves a lot.</p>
+</section>
+<section class="slide glass" id="focus" data-part="concepts" aria-labelledby="focus-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">12 / 33</span>
+</div>
+<h2 id="focus-title" tabindex="-1">A fuller window is not a smarter agent</h2>
+<p class="slide-text">Cost is half the story. A model&#39;s attention is spread over everything in the window, so the more unrelated text it holds, the easier it is for the one line that matters to be missed. Old attempts, stale file versions and long logs all compete with the task.</p>
+<div class="compare"><div class="compare-side" data-tone="ok"><h3>A focused window</h3><ul><li>The goal and how to check it</li><li>The few files the change touches</li><li>The latest test output</li></ul></div><div class="compare-side" data-tone="bad"><h3>A crowded window</h3><ul><li>Three earlier versions of the same file</li><li>Pages of log output read once</li><li>Rules for work this task does not involve</li></ul></div></div>
+<p class="takeaway">The aim is not the smallest window. It is the window where the most of what is there is useful for the next step.</p>
+</section>
+<section class="slide glass" id="compaction" data-part="concepts" aria-labelledby="compaction-title">
+<div class="slide-head">
+<span class="kicker">Core concepts</span>
+<span class="slide-number">13 / 33</span>
+</div>
+<h2 id="compaction-title" tabindex="-1">Compaction: when the window fills up</h2>
+<p class="slide-text">A long session eventually reaches the window&#39;s limit. The harness then <strong>compacts</strong>: it asks the model to summarize the conversation and starts over from the summary. The session can go on, at a price.</p>
+<figure class="viz"><figcaption>Illustration: the window filling, compacting and filling again</figcaption><div class="columns-plot" data-limit><ol class="columns"><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 20.00%"></span><span class="column-part" data-series="3" style="height: 0.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 42.00%"></span><span class="column-part" data-series="3" style="height: 0.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 63.00%"></span><span class="column-part" data-series="3" style="height: 0.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 82.00%"></span><span class="column-part" data-series="3" style="height: 0.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 0.00%"></span><span class="column-part" data-series="3" style="height: 12.00%"></span></span><span class="column-label">Compact</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 24.00%"></span><span class="column-part" data-series="3" style="height: 12.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 47.00%"></span><span class="column-part" data-series="3" style="height: 12.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 15.00%"></span><span class="column-part" data-series="2" style="height: 70.00%"></span><span class="column-part" data-series="3" style="height: 12.00%"></span></span><span class="column-label"></span></li></ol><span class="column-limit" style="--at: 1.0000">Window limit</span></div><ul class="stack-legend"><li><span class="stack-key" data-series="1" aria-hidden="true"></span>The start</li><li><span class="stack-key" data-series="2" aria-hidden="true"></span>Conversation and tool results</li><li><span class="stack-key" data-series="3" aria-hidden="true"></span>Summary</li></ul></figure>
+<ul class="slide-points"><li>Details the summary left out are gone. The agent may read the same files again.</li><li>The summary is new text, so the cached conversation is gone. In 43 measured compactions the next request read only the system prompt and tools from cache and wrote a median of 15,500 tokens again.</li><li>Where cache writes cost extra, compacting earlier cost more on every task tried. Where they do not, an earlier compaction cut a long session&#39;s input by about 40% in a small test. <a href="/resources/prompt-cache/#compaction">The details per agent</a>.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Recorded sessions that compacted once or more on three coding agents, and a small test of an earlier compaction point on each.</p>
+<p class="takeaway">Compaction is a safety net, not a saving. A session that ends before it needs one is cheaper and sharper.</p>
+</section>
+<section class="slide glass" id="moves" data-part="context" aria-labelledby="moves-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">14 / 33</span>
+</div>
+<h2 id="moves-title" tabindex="-1">Four moves for managing context</h2>
+<p class="slide-text">Every context technique is one of four moves. Learn the moves and you can judge any tip, tool or setting you meet.</p>
+<ul class="guide-cards"><li><strong>Select: load only what the task needs</strong>Bring guidance, tools and files in when they are needed, not at the start of every session.</li><li><strong>Write: keep it outside the window</strong>Plans, notes and decisions go in files the agent can read back, so they survive a long session.</li><li><strong>Compress: keep the meaning, drop the bulk</strong>Summaries and narrow reads instead of whole files and whole logs.</li><li><strong>Isolate: give a job its own window</strong>A helper agent does the reading in a separate window and returns only the answer.</li></ul>
+<ul class="slide-points"><li>One rule sits over all four: <strong>keep the start of the window still</strong>, so the cache keeps working.</li></ul>
+<p class="takeaway">The next slides take the moves one at a time.</p>
+</section>
+<section class="slide glass" id="order" data-part="context" aria-labelledby="order-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">15 / 33</span>
+</div>
+<h2 id="order-title" tabindex="-1">Put what never changes first</h2>
+<p class="slide-text">Because the cache matches from the first token, the order of the window matters. Arrange it from the most stable text to the most changeable, and add new text only at the end.</p>
+<figure class="viz"><figcaption>The order that keeps the cache</figcaption><ul class="strip"><li><span class="strip-label">Window</span><span class="strip-cells"><span data-state="still">System prompt</span><span data-state="still">Tools</span><span data-state="still">Project rules</span><span data-state="still">Skill list</span><span data-state="moves">Conversation</span><span data-state="moves">Tool results</span></span></li></ul><ul class="stack-legend"><li><span class="strip-key" data-state="still" aria-hidden="true"></span>The same all session</li><li><span class="strip-key" data-state="moves" aria-hidden="true"></span>Grows at the end only</li></ul></figure>
+<ul class="slide-points"><li>No clock, date, counter or session ID near the top.</li><li>Do not edit rules, add tools or switch models in the middle of a session; do it between sessions.</li><li>Never rewrite earlier messages. Append.</li></ul>
+<p class="takeaway">A stable start turns most of every request into cheap cache reads.</p>
+</section>
+<section class="slide glass" id="instructions" data-part="context" aria-labelledby="instructions-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">16 / 33</span>
+</div>
+<h2 id="instructions-title" tabindex="-1">Write short rules that say when</h2>
+<p class="slide-text">A rules file is sent with every request, so each line has to earn its place. The lines that do name <strong>one situation and one behavior</strong>. The lines that do not are general advice the model already follows.</p>
+<div class="compare"><div class="compare-side" data-tone="ok"><h3>Earns its place</h3><ul><li>“Run <code>make check</code> before saying a change is done.”</li><li>“If a ticket and a later comment disagree, follow the comment and say so.”</li><li>“Ask before choosing when a request could mean two different things.”</li></ul></div><div class="compare-side" data-tone="bad"><h3>Only a cost</h3><ul><li>“Think step by step and plan before acting.”</li><li>“Write clean, maintainable, well-tested code.”</li><li>“Always be thorough and double-check everything.”</li></ul></div></div>
+<ul class="slide-points"><li>A rule to ask when a request is truly ambiguous gave the right outcome in 25 of 27 ambiguous tasks, against 9 of 27 without it, and asked nothing on clear tasks.</li><li>A general working method added about 36% to cost with no gain in quality. The same guidance in 30% fewer characters behaved the same and cost less.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Each rule against the same agent without it, on the same tasks.</p>
+<p class="takeaway">Keep the rules file to a page. If a line does not change what the agent does, delete it.</p>
+</section>
+<section class="slide glass" id="disclosure" data-part="context" aria-labelledby="disclosure-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">17 / 33</span>
+</div>
+<h2 id="disclosure-title" tabindex="-1">Load guidance on demand</h2>
+<p class="slide-text">Long how-to text does not belong in the rules file. Package it as a <strong>skill</strong>: a folder the agent opens only when a task calls for it. The window holds one line per skill until then.</p>
+<figure class="viz"><figcaption>Progressive disclosure: three levels, each loaded only when needed</figcaption><ol class="flow"><li><strong>Always</strong><span>A name and one line saying when to use it</span></li><li><strong>When the task matches</strong><span>The skill&#39;s instructions</span></li><li><strong>When a step needs it</strong><span>Its scripts, templates and reference files</span></li></ol></figure>
+<ul class="slide-points"><li>A research skill for briefs drawn from several sources raised graded quality from 0.83 to 1.00 while cost fell 30%.</li><li>The one line matters most: it is how the model decides to open the skill. Write it as “use when…”.</li><li>Splitting a rules file into parts the agent must go and read did not help: it read them anyway, and cost rose.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Each skill against the same agent without it, with quality graded.</p>
+<p class="takeaway">Short rules for what always applies; skills for what sometimes applies.</p>
+</section>
+<section class="slide glass" id="tools" data-part="context" aria-labelledby="tools-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">18 / 33</span>
+</div>
+<h2 id="tools-title" tabindex="-1">Fewer tools, better described</h2>
+<p class="slide-text">Every tool&#39;s definition sits in the window all session, and every extra tool is one more choice the model can get wrong. Connect what the work needs, and give each helper agent only the tools for its job.</p>
+<figure class="viz"><figcaption>A read-only helper&#39;s starting window, in thousands of tokens</figcaption><ul class="bars"><li><span class="bar-label">Every tool</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">26.7k</span></li><li data-tone="ok"><span class="bar-label">Only what it needs</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 28%"></span></span><span class="bar-value">7.4k</span></li></ul></figure>
+<ul class="slide-points"><li>The helper&#39;s runs used 31% fewer tokens. The bill barely moved, because those tokens were cached and already cheap.</li><li>The real gains are room and safety: more space for the task, and a reader that cannot edit.</li><li>Turn off connectors you are not using. Each one adds its whole tool list to every request.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> A read-only helper with all tools against the same helper with a short list.</p>
+<p class="takeaway">Scope tools for focus and safety, and do not expect a large saving from tokens the cache had already discounted.</p>
+</section>
+<section class="slide glass" id="results" data-part="context" aria-labelledby="results-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">19 / 33</span>
+</div>
+<h2 id="results-title" tabindex="-1">Bring in the right amount</h2>
+<p class="slide-text">Tool results are the largest layer of the window and the one that is sent again most. The technique is to <strong>narrow before you read</strong>, not to cut afterwards.</p>
+<figure class="viz"><figcaption>From wide and cheap to narrow and exact</figcaption><ol class="flow"><li><strong>Search</strong><span>Find the names and places first</span></li><li><strong>Read a part</strong><span>The function or the lines, not the file</span></li><li><strong>Run a narrow check</strong><span>One test, not the whole suite&#39;s output</span></li></ol></figure>
+<ul class="slide-points"><li>Cutting long output short after the fact backfired: the agent made about 15% more requests to fetch what was cut.</li><li>Re-reading unchanged files, a common worry, was about 0.1% of cost. It is not worth a rule.</li><li>Make your own tools and scripts quiet on success and specific on failure.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> A cap on tool output against no cap, and a replay of 30 days of session records.</p>
+<p class="takeaway">Help the agent ask a smaller question. Do not hide the answer it asked for.</p>
+</section>
+<section class="slide glass" id="notes" data-part="context" aria-labelledby="notes-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">20 / 33</span>
+</div>
+<h2 id="notes-title" tabindex="-1">Write it down outside the window</h2>
+<p class="slide-text">Anything that must survive a long session should not live only in the conversation. Have the agent keep its plan, decisions and progress in a file. A file costs nothing until it is read, and it is still there after a compaction or in a new session.</p>
+<figure class="viz"><figcaption>Notes carry the work across the limits of one window</figcaption><ol class="flow" data-loop><li><strong>Plan</strong><span>Goal, scope and steps, in a file</span></li><li><strong>Work</strong><span>Tick off steps, record decisions</span></li><li><strong>Hand over</strong><span>What is done, what is next, how to check</span></li></ol><p class="flow-loop"><span class="flow-loop-mark" aria-hidden="true">↺</span>The next session starts from the notes, not from the old conversation</p></figure>
+<ul class="slide-points"><li>The same idea covers memory and outside sources: store the fact once, fetch it when a task needs it, and keep where it came from.</li><li>A rule to check a requirement against its sources before relying on it caught quietly changed requirements in 12 of 12 runs, against 2 and 5 of 12 without it.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> The source-check rule against the same agent without it.</p>
+<p class="takeaway">The window is working memory. Durable things belong in files.</p>
+</section>
+<section class="slide glass" id="sessions" data-part="context" aria-labelledby="sessions-title">
+<div class="slide-head">
+<span class="kicker">Context techniques</span>
+<span class="slide-number">21 / 33</span>
+</div>
+<h2 id="sessions-title" tabindex="-1">End sessions at natural breaks</h2>
+<p class="slide-text">Since every request carries the whole session, the cheapest context is a session that ends. Finish a piece of work, leave a short handover and start the next piece fresh.</p>
+<figure class="viz"><figcaption>Illustration: one long session against two short ones for the same work</figcaption><div class="columns-plot"><ol class="columns"><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 8.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 24.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 40.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 56.00%"></span></span><span class="column-label">One long</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 72.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 88.00%"></span></span><span class="column-label"></span></li><li data-gap><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 0.00%"></span><span class="column-part" data-series="2" style="height: 0.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 8.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 24.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 40.00%"></span></span><span class="column-label">Two short</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 9.60%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 24.00%"></span></span><span class="column-label"></span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 12.00%"></span><span class="column-part" data-series="2" style="height: 40.00%"></span></span><span class="column-label"></span></li></ol></div><ul class="stack-legend"><li><span class="stack-key" data-series="1" aria-hidden="true"></span>The start</li><li><span class="stack-key" data-series="2" aria-hidden="true"></span>Conversation and tool results</li></ul></figure>
+<ul class="slide-points"><li>In a replay of a month of sessions, starting fresh every 50 requests could have saved up to 18% of cost: the largest ceiling of any idea tested.</li><li>A new session also clears out stale attempts, so the agent is sharper as well as cheaper.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> A replay of 30 days of session records. A ceiling is the most an idea could save, not a result.</p>
+<p class="takeaway">One task, one session. It is free and you can do it today.</p>
+</section>
+<section class="slide glass" id="delegation" data-part="harness" aria-labelledby="delegation-title">
+<div class="slide-head">
+<span class="kicker">Harness techniques</span>
+<span class="slide-number">22 / 33</span>
+</div>
+<h2 id="delegation-title" tabindex="-1">Helper agents: a second window</h2>
+<p class="slide-text">A harness can start a <strong>helper agent</strong> (a subagent) with its own, empty window. The helper does a job, and only its short report comes back to the lead. That isolates the mess of the job from the lead&#39;s window. It is not free.</p>
+<figure class="viz"><figcaption>What crosses between the windows</figcaption><div class="fan"><div class="fan-hub"><strong>Lead agent</strong><span>Holds the goal and the conversation</span></div><div class="fan-links"><span class="fan-out"><span aria-hidden="true">↓</span> A written brief: the helper knows nothing else</span><span class="fan-back"><span aria-hidden="true">↑</span> A short report: the lead sees nothing else</span></div><ul class="fan-spokes"><li><strong>Helper</strong><span>Its own start, its own reading</span></li><li><strong>Helper</strong><span>Its own start, its own reading</span></li><li><strong>Helper</strong><span>Its own start, its own reading</span></li></ul></div></figure>
+<ul class="slide-points"><li>Each helper pays for its own start and must find the files again.</li><li>Whatever is not in the brief or the report is lost between them.</li></ul>
+<p class="takeaway">Delegation trades tokens and time for a cleaner lead window. Whether that pays depends on the job.</p>
+</section>
+<section class="slide glass" id="delegate-when" data-part="harness" aria-labelledby="delegate-when-title">
+<div class="slide-head">
+<span class="kicker">Harness techniques</span>
+<span class="slide-number">23 / 33</span>
+</div>
+<h2 id="delegate-when-title" tabindex="-1">Delegate reading, not doing</h2>
+<p class="slide-text">Making an agent hand all its work to helpers is a popular setup and a costly one. One pattern does pay: before a large task, a <strong>small, cheap model</strong> reads widely and returns a short map of the relevant code.</p>
+<figure class="viz"><figcaption>Cost against one agent working directly (1× = the same)</figcaption><ul class="bars"><li><span class="bar-label">Working directly</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 50%"></span></span><span class="bar-value">1×</span></li><li data-tone="bad"><span class="bar-label">Every task delegated</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">1.7–2.3×</span></li><li data-tone="ok"><span class="bar-label">Cheap-model survey first, large code base</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 33%"></span></span><span class="bar-value">0.55–0.74×</span></li></ul></figure>
+<ul class="slide-points"><li>Forced delegation also took 2.3 to 3.5 times as long and was no more accurate.</li><li>The survey saved 26 to 45% on tasks that meant tracing a failure through a large code base, and less where there was little to search. It takes about twice as long on the clock.</li><li>Splitting the writing across several helpers did not pay, even when there was a lot to write.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Each setup against one agent working directly on the same tasks.</p>
+<p class="takeaway">Default to one agent. Use a helper to survey when there is a lot to read, and ask for it rather than making it automatic.</p>
+</section>
+<section class="slide glass" id="models" data-part="harness" aria-labelledby="models-title">
+<div class="slide-head">
+<span class="kicker">Harness techniques</span>
+<span class="slide-number">24 / 33</span>
+</div>
+<h2 id="models-title" tabindex="-1">Match the model to the task</h2>
+<p class="slide-text">Which model does the work outweighs every other setting, and it is the one choice with a real trade against quality.</p>
+<figure class="viz"><figcaption>Cost of the same tasks (top model = 100)</figcaption><ul class="bars"><li><span class="bar-label">Top model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">100</span></li><li data-tone="ok"><span class="bar-label">Mid-size model</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 39%"></span></span><span class="bar-value">39</span></li><li data-tone="warn"><span class="bar-label">Top model, lower effort</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 88%"></span></span><span class="bar-value">about 88, not settled</span></li></ul></figure>
+<ul class="slide-points"><li>On everyday tasks the mid-size model scored 0.93 against 0.98 on graded quality.</li><li>On one long, hard session the gap opened: 3 of 5 parts done against 4 of 5.</li><li>Use small models for wide reading, mid-size for routine, well-specified work, and the top model for long or difficult tasks.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> The same tasks on each model, with quality graded.</p>
+<p class="takeaway">Decide per task, not once. Change models between sessions, not in the middle of one.</p>
+</section>
+<section class="slide glass" id="hooks" data-part="harness" aria-labelledby="hooks-title">
+<div class="slide-head">
+<span class="kicker">Harness techniques</span>
+<span class="slide-number">25 / 33</span>
+</div>
+<h2 id="hooks-title" tabindex="-1">If it must always happen, make it code</h2>
+<p class="slide-text">An instruction is a request: the model usually follows it. A <strong>hook</strong> is a script the harness runs at a set moment, such as before a tool call or when the agent stops. It runs every time. Use instructions for judgment and hooks for guarantees.</p>
+<div class="compare"><div class="compare-side" data-tone="ok"><h3>A good hook</h3><ul><li>Blocks a command that must never run</li><li>Formats or checks a file after each edit</li><li>Adds the same short reminder every time</li><li>Is fast, and lets work go on if it fails</li></ul></div><div class="compare-side" data-tone="bad"><h3>A hook that hurts</h3><ul><li>Adds a timestamp, counter or ID to the context</li><li>Adds text on every turn “just in case”</li><li>Calls a model</li><li>Must succeed for the session to continue</li></ul></div></div>
+<p class="takeaway">A hook should check or remind, not narrate. Text that changes from one request to the next costs you the cache.</p>
+</section>
+<section class="slide glass" id="verify" data-part="harness" aria-labelledby="verify-title">
+<div class="slide-head">
+<span class="kicker">Harness techniques</span>
+<span class="slide-number">26 / 33</span>
+</div>
+<h2 id="verify-title" tabindex="-1">Let the agent check its own work</h2>
+<p class="slide-text">The largest gain in quality comes from a harness technique, not a prompt: give the agent a fast, trustworthy way to see whether it succeeded, and it will loop until it has.</p>
+<figure class="viz"><ol class="flow" data-loop><li><strong>Change</strong><span>Edit the code</span></li><li><strong>Check</strong><span>Tests, type checker, linter, a screenshot</span></li><li><strong>Read the failure</strong><span>A short, exact message</span></li><li><strong>Fix</strong><span>Only what failed</span></li></ol><p class="flow-loop"><span class="flow-loop-mark" aria-hidden="true">↺</span>Until the check passes</p></figure>
+<ul class="slide-points"><li>Tell the agent the one command that proves a change works.</li><li>Keep that command quick and its output short: it will be run, and read, many times.</li><li>A check beats a second agent&#39;s opinion: it is cheaper, and it is never persuaded.</li></ul>
+<p class="takeaway">An agent without a check is guessing. An agent with one is engineering.</p>
+</section>
+<section class="slide glass" id="noise" data-part="measure" aria-labelledby="noise-title">
+<div class="slide-head">
+<span class="kicker">Measure it</span>
+<span class="slide-number">27 / 33</span>
+</div>
+<h2 id="noise-title" tabindex="-1">Agents are noisy</h2>
+<p class="slide-text">Run the same agent on the same task twice and the cost differs, because the model takes a slightly different path. Before believing any “this saved 10%”, you need to know how big chance alone is.</p>
+<figure class="viz"><figcaption>How large a change is, against what a test can see</figcaption><ul class="bars"><li data-tone="ok"><span class="bar-label">A saving worth having</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 28%"></span></span><span class="bar-value">10%</span></li><li data-tone="warn"><span class="bar-label">Cost swing between identical runs</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 40%"></span></span><span class="bar-value">13–16%</span></li><li data-tone="warn"><span class="bar-label">Smallest change 3 runs per side can detect</span><span class="bar-track" aria-hidden="true"><span class="bar-fill" style="width: 100%"></span></span><span class="bar-value">31–41%</span></li></ul></figure>
+<ul class="slide-points"><li>To see a real 10% change you need 25 to 39 runs on each side, not three.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Variation over 829 finished experiment runs.</p>
+<p class="takeaway">Most tips that “feel faster” are inside the noise. Be suspicious of small wins from a few tries, including your own.</p>
+</section>
+<section class="slide glass" id="method" data-part="measure" aria-labelledby="method-title">
+<div class="slide-head">
+<span class="kicker">Measure it</span>
+<span class="slide-number">28 / 33</span>
+</div>
+<h2 id="method-title" tabindex="-1">How to test a change</h2>
+<p class="slide-text">You do not need a lab. You need the discipline to compare like with like and to look at quality as well as cost.</p>
+<figure class="viz"><ol class="flow"><li><strong>One change</strong><span>A single rule, tool or setting</span></li><li><strong>A control</strong><span>The same tasks without it</span></li><li><strong>Enough runs</strong><span>More than the noise needs</span></li><li><strong>Grade the work</strong><span>Did quality hold?</span></li><li><strong>Keep or drop</strong><span>No clear win, no change</span></li></ol></figure>
+<ul class="slide-points"><li>First estimate the <strong>ceiling</strong>: replay your session records and ask how much the idea could save at most. A small ceiling is not worth a test.</li><li>Prefer a check that passes or fails to a model&#39;s opinion of the result.</li></ul>
+<p class="takeaway">Fewer tokens is not the goal. The same or better work for less is.</p>
+</section>
+<section class="slide glass" id="failed" data-part="measure" aria-labelledby="failed-title">
+<div class="slide-head">
+<span class="kicker">Measure it</span>
+<span class="slide-number">29 / 33</span>
+</div>
+<h2 id="failed-title" tabindex="-1">Sensible ideas that failed when measured</h2>
+<p class="slide-text">Each of these sounds right and is widely recommended. Each cost more than leaving the agent alone, usually because the agent needed what was taken away and paid to get it back.</p>
+<ul class="verdicts"><li><span class="verdict" data-verdict="worse">Costs more</span><span class="verdict-body"><strong>Compact earlier than the default</strong>Compacting at 100,000 tokens raised median session cost about 39%. At 40,000 it more than doubled.</span></li><li><span class="verdict" data-verdict="worse">Costs more</span><span class="verdict-body"><strong>Cut long tool output short</strong>About 15% more requests to fetch what was cut.</span></li><li><span class="verdict" data-verdict="worse">Costs more</span><span class="verdict-body"><strong>A general method prompt (“plan, act, verify”)</strong>About 36% more cost with no gain in quality.</span></li><li><span class="verdict" data-verdict="worse">Costs more</span><span class="verdict-body"><strong>“Always delegate” rules and role chains</strong>1.7 to 2.3 times the cost.</span></li><li><span class="verdict" data-verdict="open">Open</span><span class="verdict-body"><strong>Hide old tool results after a few turns</strong>A ceiling of 12% of cost in the records, and not yet tested.</span></li></ul>
+<ul class="slide-points"><li>With earlier compaction one agent used 16% fewer tokens and still cost 8% more: summaries are written at the higher output price.</li></ul>
+<p class="slide-source"><strong>Measured:</strong> Each idea against the agent&#39;s defaults on the same tasks.</p>
+<p class="takeaway">An agent&#39;s defaults are tuned by its maker. Change one only with evidence.</p>
+</section>
+<section class="slide glass" id="principles" data-part="together" aria-labelledby="principles-title">
+<div class="slide-head">
+<span class="kicker">Put it together</span>
+<span class="slide-number">30 / 33</span>
+</div>
+<h2 id="principles-title" tabindex="-1">Six principles</h2>
+<p class="slide-text">The whole guide, reduced to what to do.</p>
+<ol class="guide-steps"><li><strong><a href="#order">Keep the start small and still</a></strong>Short rules, few tools, nothing that changes between requests.</li><li><strong><a href="#disclosure">Load on demand</a></strong>Skills, narrow reads and connectors only when the task needs them.</li><li><strong><a href="#notes">Write it down, then start fresh</a></strong>Plans and handovers in files; one task per session.</li><li><strong><a href="#delegate-when">Work directly, delegate reading</a></strong>One agent by default; a cheap-model survey for large code bases.</li><li><strong><a href="#verify">Guarantee with code, verify with checks</a></strong>Hooks for what must always happen; a fast check the agent can run.</li><li><strong><a href="#method">Measure before you keep</a></strong>One change, a control, enough runs, quality graded.</li></ol>
+</section>
+<section class="slide glass" id="checklist" data-part="together" aria-labelledby="checklist-title">
+<div class="slide-head">
+<span class="kicker">Put it together</span>
+<span class="slide-number">31 / 33</span>
+</div>
+<h2 id="checklist-title" tabindex="-1">A checklist for any agent</h2>
+<p class="slide-text">The techniques as settings. They apply to any coding agent that has rules files, tools and helper agents.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Setting</th><th scope="col">Do this</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Rules file</th><td>A page or less: what the project is, how to check work, the few rules you would otherwise repeat</td><td>It is sent with every request</td></tr><tr><th scope="row">Skills</th><td>A few narrow ones, each with a clear “use when” line</td><td>They load only when used</td></tr><tr><th scope="row">Tools and connectors</th><td>Only what the work needs; read-only tools for readers</td><td>Definitions fill a third to a half of the start</td></tr><tr><th scope="row">Helper agents</th><td>Off by default; a cheap-model survey on request</td><td>Forced delegation costs about twice as much</td></tr><tr><th scope="row">Model</th><td>Mid-size for routine work, top model for long or hard tasks</td><td>The largest lever on cost</td></tr><tr><th scope="row">Compaction and effort</th><td>The agent&#39;s defaults</td><td>Earlier compaction cost more</td></tr><tr><th scope="row">Hooks</th><td>Checks and short, fixed reminders</td><td>Changing text breaks the cache</td></tr><tr><th scope="row">Pauses</th><td>Know the cache lifetime: an hour, or five minutes, by agent</td><td>After it, the whole window is charged again</td></tr><tr><th scope="row">Checks</th><td>One fast command that proves a change works</td><td>The agent can correct itself</td></tr><tr><th scope="row">Sessions</th><td>A new one at each natural break, with a handover note</td><td>The largest saving, and free</td></tr></tbody></table></div>
+<p class="takeaway">The best setup is mostly restraint: less in the window, fewer moving parts, and defaults wherever a change did not win.</p>
+</section>
+<section class="slide glass" id="open" data-part="together" aria-labelledby="open-title">
+<div class="slide-head">
+<span class="kicker">Put it together</span>
+<span class="slide-number">32 / 33</span>
+</div>
+<h2 id="open-title" tabindex="-1">What is not settled</h2>
+<p class="slide-text">A guide that claimed to have settled everything would be wrong. These are open, and the advice will change as they close.</p>
+<ul class="verdicts"><li><span class="verdict" data-verdict="open">Open</span><span class="verdict-body"><strong>Hiding old tool results</strong>A ceiling of 12% of cost. Not tested yet.</span></li><li><span class="verdict" data-verdict="open">Open</span><span class="verdict-body"><strong>Starting fresh sessions automatically</strong>A ceiling of 18%. It depends on how good the handover is.</span></li><li><span class="verdict" data-verdict="open">Open</span><span class="verdict-body"><strong>Lower reasoning effort</strong>About 12% cheaper so far, with an interval that still includes zero.</span></li><li><span class="verdict" data-verdict="open">Open</span><span class="verdict-body"><strong>Your tasks</strong>The measurements here come from software work on three agents. Your mix of work may behave differently.</span></li></ul>
+<p class="takeaway">Treat the principles as a strong starting point, then measure your own work.</p>
+</section>
+<section class="slide glass" id="try" data-part="together" aria-labelledby="try-title">
+<div class="slide-head">
+<span class="kicker">Put it together</span>
+<span class="slide-number">33 / 33</span>
+</div>
+<h2 id="try-title" tabindex="-1">See these numbers for your own sessions</h2>
+<p class="slide-text">Coding agents already keep records of every session on your machine. Harness hub reads them: what each session cost, where the tokens went, the ceiling for each idea, and experiments on your own tasks before any change is kept. It runs locally and nothing leaves your computer.</p>
+<figure class="viz"><ol class="flow"><li><strong>Measure</strong><span>Cost, cache share and context per session</span></li><li><strong>Find</strong><span>The ceilings, from your own records</span></li><li><strong>Test</strong><span>One change against a control, within a budget</span></li><li><strong>Keep</strong><span>Only when quality holds</span></li></ol></figure>
+<p class="takeaway">Start with the free wins: a short rules file, the defaults, and a new session at each break.</p>
+<p><a class="btn btn-primary" href="/download/">Download Harness hub</a></p>
+</section>
+</div>
+<div class="deck-bar glass" data-deck-bar hidden>
+<button type="button" class="btn" data-deck-previous>Previous</button>
+<span class="deck-count" data-deck-count aria-live="polite" data-template="Slide {n} of {total}"></span>
+<span class="deck-progress" aria-hidden="true"><span data-deck-progress></span></span>
+<button type="button" class="btn" data-deck-all aria-pressed="false" data-label-all="Show all slides" data-label-one="One slide at a time">Show all slides</button>
+<button type="button" class="btn btn-primary" data-deck-next>Next</button>
+</div>
+<p class="deck-keys" data-deck-keys hidden>Use the ← and → keys to move between slides.</p>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.6</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+<script src="/slides.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prompt cache by host · Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/tours/">Tours</a><a href="/guide/">Guide</a><a href="/resources/" aria-current="page">Resources</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<section class="guide-head">
+<div class="eyebrow"><a href="/resources/">Resources</a></div>
+<h1>How each agent uses the prompt cache</h1>
+<p class="lede">Every turn resends the whole window, and the prompt cache is what makes that affordable. The agents use it differently: who marks what to cache, how long a copy lives, and what a miss costs. Those differences change which habits pay off on which agent.</p>
+</section>
+<nav class="guide-parts" aria-label="Sections on this page"><ol><li><a href="#settings">Per agent</a></li><li><a href="#marks">Where the marks sit</a></li><li><a href="#rules">Provider rules</a></li><li><a href="#breaks">What breaks it</a></li><li><a href="#compaction">Compaction</a></li><li><a href="#so-what">What to do</a></li></ol></nav>
+<div class="deck">
+<section class="slide glass resource" id="settings" aria-labelledby="settings-title">
+<h2 id="settings-title">What each agent asks for</h2>
+<p class="slide-text">On one provider the agent marks what to cache and for how long. On the other the provider caches by itself and the agent only sends a key. The captures show five different arrangements.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Agent</th><th scope="col">Cache marks it sends</th><th scope="col">Lifetime it asks for</th></tr></thead><tbody><tr><th scope="row">Claude Code, main session</th><td>Three marks: two in the system layer, one in the messages.</td><td>One hour on each mark.</td></tr><tr><th scope="row">Claude Code, helper agent</th><td>The same three marks.</td><td>None set, so the provider&#39;s default of five minutes.</td></tr><tr><th scope="row">OpenCode with Anthropic models</th><td>Four marks: two in the system layer, one on the last tool, one on the first user message.</td><td>None set, so the provider&#39;s default of five minutes.</td></tr><tr><th scope="row">Codex</th><td>None. It sends a prompt cache key.</td><td>None. The provider caches by itself and decides.</td></tr><tr><th scope="row">OpenCode with OpenAI models</th><td>None. It sends a prompt cache key.</td><td>None. The provider caches by itself and decides.</td></tr></tbody></table></div>
+<ul class="slide-points"><li>A helper agent that waits more than five minutes, for a long command or a person, comes back to a cold cache. The main Claude Code session has an hour.</li><li>On an OpenCode session with an Anthropic model, a five-minute pause is enough to pay for the whole window again.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The request settings recorded in first-request captures of each agent, main sessions and helper agents.</p>
+<p class="takeaway">The same model can have a one-hour cache in one agent and a five-minute one in another. The agent decides, not the model.</p>
+</section>
+<section class="slide glass resource" id="marks" aria-labelledby="marks-title">
+<h2 id="marks-title">Where the marks sit</h2>
+<p class="slide-text">A cache mark says “everything up to here can be reused”. Where an agent puts its marks decides which changes are cheap.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Agent</th><th scope="col">Mark</th><th scope="col">What it closes</th></tr></thead><tbody><tr><th scope="row">Claude Code</th><td>1</td><td>The identity line at the top of the system layer.</td></tr><tr><th scope="row">Claude Code</th><td>2</td><td>The end of the base prompt, after the model-specific Context management section.</td></tr><tr><th scope="row">Claude Code</th><td>3</td><td>The session-start hook output in the messages layer. The environment block, which changes per session, comes after it.</td></tr><tr><th scope="row">OpenCode</th><td>1</td><td>The first system block.</td></tr><tr><th scope="row">OpenCode</th><td>2</td><td>The last system block, after the instruction file and plugin text.</td></tr><tr><th scope="row">OpenCode</th><td>3</td><td>The last tool definition.</td></tr><tr><th scope="row">OpenCode</th><td>4</td><td>The first user message.</td></tr></tbody></table></div>
+<ul class="slide-points"><li>Claude Code keeps the largest per-session block, the environment message, after its last mark. Hook text placed before that mark has to be the same in every session, or every session starts with a miss.</li><li>OpenCode puts your instruction file and plugin text inside the marked system layer. An edit to either rewrites everything after it.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The cache marks recorded in the captures, by position in the request.</p>
+<p class="takeaway">Text injected at session start sits inside the cached prefix on every agent. Keep it static: no time, no counter, no session ID.</p>
+</section>
+<section class="slide glass resource" id="rules" aria-labelledby="rules-title">
+<h2 id="rules-title">The providers&#39; rules, side by side</h2>
+<p class="slide-text">The agents work inside rules their providers publish. The two providers reach the same result, a cheap reread of an unchanged start, by different routes.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Rule</th><th scope="col">Anthropic</th><th scope="col">OpenAI</th></tr></thead><tbody><tr><th scope="row">Turning it on</th><td>The request marks what to cache, with up to four marks, or one top-level mark that the provider places for you.</td><td>On by default. No mark is needed.</td></tr><tr><th scope="row">What is matched</th><td>The prefix up to a mark must be 100% identical. For each mark the provider looks back at most 20 blocks for an earlier copy.</td><td>The entire rendered prefix must match. A hash of the first tokens routes the request to a machine that may hold the copy.</td></tr><tr><th scope="row">Order of the prefix</th><td>Tools, then system, then messages.</td><td>The provider&#39;s and developer&#39;s instructions, tool definitions, then the conversation.</td></tr><tr><th scope="row">Smallest cacheable prompt</th><td>512 tokens on the current models, up to 4,096 on older ones. Shorter prompts are silently not cached.</td><td>1,024 tokens on the current models.</td></tr><tr><th scope="row">Lifetime</th><td>Five minutes by default, one hour as a paid option. Each read restarts the clock at no charge.</td><td>Set by the model and a retention setting: from a few minutes without use up to hours.</td></tr><tr><th scope="row">Price of a read</th><td>A tenth of the normal input price, less on some models.</td><td>A reduced cached-input rate: about a tenth of the input price on current models.</td></tr><tr><th scope="row">Price of a write</th><td>1.25 times the input price for five minutes, twice for one hour.</td><td>No extra charge on earlier models; a write premium on the newest ones.</td></tr><tr><th scope="row">The cache key</th><td>None. The marks are the control.</td><td>An optional key that steers requests with the same start to the same machine. It does not guarantee a hit.</td></tr></tbody></table></div>
+<ul class="slide-points"><li>Because the order is tools, system, messages, a change to a tool definition throws away more than a change to a message does.</li><li>With the 20-block lookback, a turn that adds more than 20 new blocks after the last cached point can miss even though nothing changed. Very long tool loops are where this shows.</li></ul>
+<p class="slide-source"><strong>Source:</strong> <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic&#39;s prompt caching page</a> and <a href="https://developers.openai.com/api/docs/guides/prompt-caching">OpenAI&#39;s prompt caching guide</a>. Check them for current prices and limits.</p>
+<p class="takeaway">On one provider a write costs more than plain input, so a miss is worse than no cache. On both, a read is about a tenth of the price.</p>
+</section>
+<section class="slide glass resource" id="breaks" aria-labelledby="breaks-title">
+<h2 id="breaks-title">What throws the cache away</h2>
+<p class="slide-text">A cache hit needs the same text from the first token. Anthropic publishes which change invalidates which layer; the pattern holds for any prefix cache.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Change</th><th scope="col">Tools</th><th scope="col">System</th><th scope="col">Messages</th></tr></thead><tbody><tr><th scope="row">A tool definition added, removed or edited</th><td>Lost</td><td>Lost</td><td>Lost</td></tr><tr><th scope="row">Web search or citations switched on or off</th><td>Kept</td><td>Lost</td><td>Lost</td></tr><tr><th scope="row">The speed setting</th><td>Kept</td><td>Lost</td><td>Lost</td></tr><tr><th scope="row">The tool choice setting</th><td>Kept</td><td>Kept</td><td>Lost</td></tr><tr><th scope="row">An image added or removed anywhere</th><td>Kept</td><td>Kept</td><td>Lost</td></tr><tr><th scope="row">Thinking settings or effort</th><td>Depends on the model</td><td>Depends on the model</td><td>Lost</td></tr></tbody></table></div>
+<ul class="slide-points"><li>In an agent these become everyday actions: connecting a tool server mid-session changes the tool list; editing an instruction file changes the system or first message; switching the model or the effort level changes the request settings.</li><li>A pause longer than the lifetime loses everything, with no change at all.</li><li>A clock, a counter or a session ID near the top makes every request a miss from that point on.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The invalidation table on <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Anthropic&#39;s prompt caching page</a>.</p>
+<p class="takeaway">Change tools, rules, model and effort between sessions, not inside one. The earlier in the window a change lands, the more it costs.</p>
+</section>
+<section class="slide glass resource" id="compaction" aria-labelledby="compaction-title">
+<h2 id="compaction-title">What compaction does to the cache</h2>
+<p class="slide-text">Compaction replaces the conversation with a summary, so the cached conversation is gone and the next request writes a new one. How much that costs depends on the provider&#39;s price for a write.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Measured</th><th scope="col">Result</th></tr></thead><tbody><tr><th scope="row">The summarizing request, Claude Code and Codex</th><td>Reads the session&#39;s cache: its cache reads equaled the previous call&#39;s.</td></tr><tr><th scope="row">The first request after, Claude Code</th><td>Reads only the system prompt and tools (about 12.5k tokens, the same in all 43 compactions) and writes the rest again: a median of 15.5k tokens, from 10.6k to 35.6k.</td></tr><tr><th scope="row">A lower compaction threshold, Claude Code</th><td>Raised cache writes and cost on every task tried. Ten of 29 compactions at 30k to 40k were back to back.</td></tr><tr><th scope="row">Compacting at 100k, Codex and OpenCode with an OpenAI model</th><td>Cut a long session&#39;s input tokens by about 37% and 44% with every turn still right, on one task with two runs per arm.</td></tr><tr><th scope="row">The summarizing request, OpenCode</th><td>Read 2,816 of 17,461 tokens from cache when injected text was dropped from it, and 17,408 of 18,149 once the same text was kept.</td></tr></tbody></table></div>
+<ul class="slide-points"><li>No agent sends an add-on&#39;s injected text to the summarizer by default, so that text is not summarized into a second copy. It comes back once, in the first request after.</li><li>Each agent writes the summary with its own prompt. All three recovered a detail stated before the compaction in a short test.</li></ul>
+<p class="slide-source"><strong>Source:</strong> Recorded sessions that compact once or more: 43 compactions on Claude Code, and paired long sessions on Codex and OpenCode.</p>
+<p class="takeaway">Where a write costs extra, compact rarely and late. Where it does not, an earlier compaction can save input. Measure before changing a threshold.</p>
+</section>
+<section class="slide glass resource" id="so-what" aria-labelledby="so-what-title">
+<h2 id="so-what-title">What this means for optimization</h2>
+<ul class="slide-points"><li><strong>Keep the start still.</strong> This is the one rule that pays on every agent. See <a href="/guide/#order">Put what never changes first</a>.</li><li><strong>Know your lifetime.</strong> An hour in a main Claude Code session, five minutes in its helper agents and in OpenCode with Anthropic models, minutes to hours on OpenAI models. After a longer pause the next request is charged in full, so a fresh, smaller session can cost less than resuming a large one.</li><li><strong>Batch your changes between sessions.</strong> Tools, instruction files, model and effort all sit at or near the top of the prefix.</li><li><strong>Keep helper agents moving.</strong> A helper that waits past five minutes loses its cache; give it work that does not need a person in the middle.</li><li><strong>Do not lower a compaction threshold on faith.</strong> It cost more on every task tried where writes are billed at a premium.</li><li><strong>A smaller start saves less than it looks.</strong> Tokens that are read from cache are already cheap. The gains from trimming are room and focus first, money second. See <a href="/resources/system-instructions/">what each agent sends</a>.</li></ul>
+<p class="takeaway">The cache rewards sameness. Most cache optimization is not doing things in the middle of a session.</p>
+</section>
+</div>
+<h2 class="resource-next">More resources</h2>
+<ul class="resource-cards"><li><a class="resource-card glass" href="/resources/system-instructions/"><strong>What each agent sends before you type</strong><span>The system prompt, tools and injected context of Claude Code, Codex and OpenCode, broken down by layer, by who wrote each part and by section, with sizes.</span><span class="resource-more">Open the page</span></a></li></ul>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.6</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+</body>
+</html>
