@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Memory and caching work · Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/tours/">Tours</a><a href="/features/" aria-current="page">Features</a><a href="/guide/">Guide</a><a href="/resources/">Resources</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<div class="feature-page"><header class="feature-hero">
+      <p class="eyebrow"><a href="/features/">Features</a></p>
+      <h1>How Memory stays current and cheap to reuse</h1>
+      <p class="lede">Memory works without anyone asking: connected sources are refreshed in the background, each saved passage carries proof of how recently it was checked, and the Brain starts with a stable snapshot that the model provider can cache. This page follows one change from a source to a model request and names every layer that keeps a copy, how long it lasts and what clears it.</p>
+      <p class="depth-lead"><a class="btn btn-primary" href="/features/memory/examples/">See it work in four examples</a></p>
+    </header>
+    <nav class="guide-parts" aria-label="Sections on this page"><ol><li><a href="#path">The path</a></li><li><a href="#layers">Layers</a></li><li><a href="#keep-warm">Keep warm</a></li><li><a href="#freshness">Freshness</a></li><li><a href="#scope">Scope and permission</a></li><li><a href="#brain">Brain</a></li><li><a href="#sessions">Sessions and workflows</a></li><li><a href="#measured">Measured</a></li><li><a href="#controls">Controls</a></li></ol></nav>
+    <div class="deck"><section class="slide glass resource" id="path" aria-labelledby="path-title">
+<h2 id="path-title">From a source change to a model request</h2>
+<p class="slide-text">A change in a connected source reaches a session through the same steps every time. Most steps are local to the Hub; only the refresh talks to the source, and only the last step reaches the model provider.</p>
+<figure class="feature-diagram memory-flow" aria-labelledby="memory-lifecycle">
+        <h3 id="memory-lifecycle">One change, from source to model</h3>
+        <svg class="feature-svg" viewBox="0 0 420 372" aria-hidden="true" focusable="false">
+    <defs><marker id="memory-lifecycle-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-source">
+    <rect x="12" y="10" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">Source change</text>
+    <text x="24" y="47">An edit upstream</text>
+  </g>
+<g class="feature-svg-hub">
+    <rect x="224" y="10" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="30">Keep warm</text>
+    <text x="236" y="47">5 min busy, 60 min idle</text>
+  </g>
+<path d="M197 34H223" marker-end="url(#memory-lifecycle-arrow)"/>
+<path d="M316 58V85" marker-end="url(#memory-lifecycle-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="86" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="106">Saved copy</text>
+    <text x="24" y="123">Cited revisions kept</text>
+  </g>
+<g class="feature-svg-hub">
+    <rect x="224" y="86" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="106">Freshness proof</text>
+    <text x="236" y="123">Valid for 10 minutes</text>
+  </g>
+<path d="M223 110H197" marker-end="url(#memory-lifecycle-arrow)"/>
+<path d="M104 134V144H316V134"/>
+<path d="M210 144V161" marker-end="url(#memory-lifecycle-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="162" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="182">Memory retrieval</text>
+    <text x="24" y="199">Answer from the proof, a check or the saved copy</text>
+  </g>
+<path d="M210 210V220H104V220M210 220H316"/>
+<path d="M104 220V237" marker-end="url(#memory-lifecycle-arrow)"/>
+<path d="M316 220V237" marker-end="url(#memory-lifecycle-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="238" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="258">Brain</text>
+    <text x="24" y="275">Snapshot and tools</text>
+  </g>
+<g class="feature-svg-host">
+    <rect x="224" y="238" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="258">Harness sessions</text>
+    <text x="236" y="275">Retrieve on request</text>
+  </g>
+<path d="M104 286V296H316V286"/>
+<path d="M210 296V313" marker-end="url(#memory-lifecycle-arrow)"/>
+<g class="feature-svg-source">
+    <rect x="12" y="314" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="334">Provider prompt cache</text>
+    <text x="24" y="351">Reuses the unchanged start of each request</text>
+  </g>
+  </svg>
+        <details><summary>Diagram in words</summary><ol><li><strong>Source change:</strong> Someone edits an issue, a merge request or a thread in a connected source.</li><li><strong>Keep warm refresh:</strong> On the Hub’s schedule, the Hub rereads each followed place and saves what changed in one step.</li><li><strong>Saved copy:</strong> The new revision is saved locally with its citation; cited revisions are never dropped.</li><li><strong>Freshness proof:</strong> The refresh records when the place was last fully read. The proof stays valid for ten minutes by default.</li><li><strong>Memory retrieval:</strong> A request is answered from the proof when it is recent, otherwise by checking the source, and labeled with which one it was.</li><li><strong>Brain and Harness sessions:</strong> The Brain starts with a snapshot of allowed sources and can retrieve more. Harness sessions retrieve only when they ask.</li><li><strong>Provider prompt cache:</strong> The unchanged start of each request is reused by the provider instead of being processed again.</li></ol></details>
+        <figcaption>Attention-only subscriptions stop at the Inbox. Their content is never saved to Memory or sent to a model.</figcaption>
+      </figure>
+<p class="slide-source"><strong>Source:</strong> The Hub’s memory bridge design and its implementation in the Hub service.</p>
+<p class="depth-more"><a href="/features/memory/technical/#request">Technical details</a></p>
+</section>
+<section class="slide glass resource" id="layers" aria-labelledby="layers-title">
+<h2 id="layers-title">Five places a copy lives</h2>
+<p class="slide-text">Each layer keeps something different for a different length of time. None of them keeps a credential.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Layer</th><th scope="col">What it keeps</th><th scope="col">How long</th><th scope="col">What clears it</th></tr></thead><tbody><tr><th scope="row">Saved copies</th><td>Source revisions, compressed older copies and the search index, on this computer.</td><td>Until the disk cap needs room.</td><td>Older copies are compressed first, then uncited ones are removed. Cited or pinned revisions stay.</td></tr><tr><th scope="row">Freshness proof</th><td>The time a followed place was last read in full. No content.</td><td>Ten minutes by default; a setting allows one to thirty.</td><td>A changed selection, renewed access, a reset or an out-of-order result.</td></tr><tr><th scope="row">Source cache pages</th><td>The last listing page from GitHub or GitLab, so an unchanged place costs a conditional request.</td><td>In memory, until the Hub restarts or the connection is verified again.</td><td>A new verification.</td></tr><tr><th scope="row">Brain snapshot</th><td>A list of allowed source items: where each one lives, the revision the Hub holds and its title. No bodies, no clock.</td><td>In memory. A new one at most every ten minutes, and only when something changed.</td><td>A revoked or no-longer-allowed item replaces it at once.</td></tr><tr><th scope="row">Provider prompt cache</th><td>The provider’s copy of the unchanged start of a request.</td><td>Set by the provider: five minutes for the Brain’s requests.</td><td>Any change before a cache mark.</td></tr></tbody></table></div>
+<p class="slide-source"><strong>Source:</strong> The Hub service: saved copies and their cap, freshness proofs, cloud listing revalidation, Brain snapshot epochs and the Brain’s provider requests.</p>
+<p class="takeaway">Local copies make answers cheap. Proofs make them trustworthy. The snapshot makes the Brain’s requests repeat byte for byte, which is what a prompt cache needs.</p>
+<p class="depth-more"><a href="/features/memory/technical/#storage">Technical details</a></p>
+</section>
+<section class="slide glass resource" id="keep-warm" aria-labelledby="keep-warm-title">
+<h2 id="keep-warm-title">Keep warm refreshes sources before anyone asks</h2>
+<p class="slide-text">A connection with Keep warm on is reread on the Hub’s schedule. In the app the option is called <strong>Refresh on the Hub schedule</strong>. A new connection starts with it selected, and it does nothing until the connection is turned on. Existing connections keep their choice.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">When</th><th scope="col">How often</th><th scope="col">Why</th></tr></thead><tbody><tr><th scope="row">Work is under way</th><td>Every 5 minutes</td><td>A goal task was claimed in the last hour or a scheduled run is going, so fresh answers matter.</td></tr><tr><th scope="row">Idle</th><td>Every 60 minutes</td><td>Nothing is running, so the Hub checks less often.</td></tr><tr><th scope="row">Rate-limited</th><td>15 minutes, doubling up to an hour</td><td>The source asked the Hub to slow down.</td></tr><tr><th scope="row">Daily limit</th><td>500 requests per connection</td><td>A hard ceiling per day, whatever the schedule says.</td></tr></tbody></table></div>
+<div class="guide-table"><table><thead><tr><th scope="col">Source</th><th scope="col">How an unchanged place is checked</th></tr></thead><tbody><tr><th scope="row">GitHub</th><td>Conditional requests: an unchanged listing costs no download.</td></tr><tr><th scope="row">GitLab</th><td>Conditional requests for merge requests and pipelines.</td></tr><tr><th scope="row">Linear</th><td>A full read, one request per 50 issues. Linear offers no conditional requests.</td></tr><tr><th scope="row">Slack</th><td>Read by time window. Slack places get no freshness proof, so a request always checks.</td></tr></tbody></table></div>
+<p class="slide-source"><strong>Source:</strong> The Hub’s refresh planner and the cloud connectors’ listing code.</p>
+<p class="depth-more"><a href="/features/memory/technical/#refresh">Technical details</a></p>
+</section>
+<section class="slide glass resource" id="freshness" aria-labelledby="freshness-title">
+<h2 id="freshness-title">Every answer says how fresh it is</h2>
+<p class="slide-text">When a session asks for current evidence, the Hub first looks for a proof. A proof answers without any request to the source. Without one, the Hub checks the source. Each passage is labeled with how it was answered.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">feed</th><td>A refresh read the whole place within the last ten minutes and saw this revision.</td></tr><tr><th scope="row">checked</th><td>The Hub asked the source just now.</td></tr><tr><th scope="row">saved</th><td>The saved copy was used without a check, because the request did not ask for current evidence.</td></tr></tbody></table></div>
+<ul class="slide-points"><li>A proof covers only places chosen for Memory. Attention-only places never prove anything.</li><li>The Memory dashboard counts how each read was answered, without storing any text.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The Hub’s retrieval code and its source request ledger, kept for 30 days.</p>
+<p class="depth-more"><a href="/features/memory/technical/#proof">Technical details</a></p>
+</section>
+<section class="slide glass resource" id="scope" aria-labelledby="scope-title">
+<h2 id="scope-title">What a session may recall, and what may reach a model</h2>
+<p class="slide-text">Recall starts from the session’s own task, then its goal, then its project. It widens to sibling work or the whole project only when the request asks, and a request can narrow its scope but never widen it.</p>
+<ul class="slide-points"><li>Reading a source and sending its content to a model are separate permissions. The second one, <strong>Allow selected evidence in model requests</strong>, is off for every connection until you turn it on.</li><li>Access is checked again when a passage is delivered, not only when it was saved.</li><li>Every passage cites the connector, the item, its revision and its version, so a person can open the original.</li></ul>
+<p class="depth-more"><a href="/features/memory/technical/#retrieve">Technical details</a></p>
+</section>
+<section class="slide glass resource" id="brain" aria-labelledby="brain-title">
+<h2 id="brain-title">Why the Brain starts with a snapshot</h2>
+<p class="slide-text">Every Brain run begins with a short, stable list of the source items it may use: up to 120 lines and 12 KiB of identifiers, revisions and titles, with no bodies and no clock. The same revisions always produce the same bytes, so consecutive runs share a prefix the provider can cache. The Brain fetches a body only when it needs one.</p>
+<figure class="viz"><figcaption>What the provider can reuse across three runs, with the snapshot</figcaption><ul class="strip"><li><span class="strip-label">First run</span><span class="strip-cells"><span data-state="miss">Instructions and tools</span><span data-state="miss">Snapshot</span><span data-state="miss">Question</span></span></li><li><span class="strip-label">Next run, nothing changed</span><span class="strip-cells"><span data-state="hit">Instructions and tools</span><span data-state="hit">Snapshot</span><span data-state="miss">Question</span></span></li><li><span class="strip-label">A source changed<span class="strip-note">within ten minutes</span></span><span class="strip-cells"><span data-state="hit">Instructions and tools</span><span data-state="hit">Snapshot</span><span data-state="miss">Changed items line</span><span data-state="miss">Question</span></span></li></ul><ul class="stack-legend"><li><span class="strip-key" data-state="hit" aria-hidden="true"></span>Read from the provider’s cache</li><li><span class="strip-key" data-state="miss" aria-hidden="true"></span>Processed and written to the cache</li></ul></figure>
+<ul class="slide-points"><li>A source change does not rewrite the snapshot right away. Within ten minutes of the last one, a short line lists up to ten changed revisions instead.</li><li>A revoked item, or one no longer allowed for models, replaces the snapshot immediately.</li><li>Titles stay sealed at rest and are opened only to write the snapshot, so the Brain knows what each item is about; it retrieves an item to read its details. The snapshot is sent as evidence, not as instructions.</li><li>On providers whose cache needs no marks, the snapshot is added only after the endpoint has reported cached tokens.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The Hub’s Brain snapshot epochs and its provider request code.</p>
+<p class="depth-more"><a href="/features/memory/technical/#snapshot">Technical details</a></p>
+</section>
+<section class="slide glass resource" id="sessions" aria-labelledby="sessions-title">
+<h2 id="sessions-title">Harness sessions and Brain workflows</h2>
+<p class="slide-text">Memory never adds changing text to a native host’s prompt. Claude Code, Codex and OpenCode keep their cached start untouched, and a session pulls evidence with the Memory retrieval tool when it needs it, scoped to its own task, goal and project.</p>
+<ul class="slide-points"><li>Harness hooks are static and fail open, so the text they add is the same in every session and stays inside each host’s cache. See <a href="/resources/prompt-cache/">how each host uses the prompt cache</a>.</li><li>Brain workflows use the same retrieval and are checked again at delivery. While a goal task is claimed or a scheduled run is going, Keep warm uses its five-minute pace.</li></ul>
+</section>
+<section class="slide glass resource" id="measured" aria-labelledby="measured-title">
+<h2 id="measured-title">What the measurements show so far</h2>
+<p class="slide-text">Two experiments were run before these defaults were chosen. They cover one scripted route and one model, so treat them as early evidence, not as a promise for every setup.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Experiment</th><th scope="col">Without</th><th scope="col">With</th><th scope="col">Change</th></tr></thead><tbody><tr><th scope="row">Requests to sources over three simulated days, a workflow every 20 minutes</th><td>1,009</td><td>519</td><td>49% fewer</td></tr><tr><th scope="row">The same, a workflow every hour</th><td>721</td><td>495</td><td>31% fewer</td></tr><tr><th scope="row">The same, a workflow every two hours</th><td>649</td><td>342</td><td>47% fewer</td></tr><tr><th scope="row">Brain cost over 36 paired live runs on one model</th><td>100%</td><td>65%</td><td>35% lower (95% interval: 21 to 48%)</td></tr></tbody></table></div>
+<ul class="slide-points"><li>The simulated days produced no false freshness claims.</li><li>Most of the Brain saving comes from the cache mark the snapshot carries rather than its content. A separate change to mark the Brain’s fixed prefix on every run is planned and will be measured on its own.</li><li>Answers were correct more often with the snapshot, but the difference was not significant, so no quality claim is made.</li><li>The live trial ran on a test Hub whose snapshot carried item titles. An installed Hub now sends the same titles, opened from the sealed copy, but the Brain figure has not yet been repeated on an installed Hub.</li></ul>
+<p class="slide-source"><strong>Source:</strong> An offline replay with a simulated clock over three seeds, against the earlier fixed 15-minute refresh, and a paired live trial on a seeded test Hub. Both are recorded in the project’s optimization backlog.</p>
+</section>
+<section class="slide glass resource" id="controls" aria-labelledby="controls-title">
+<h2 id="controls-title">What is on by default, and how to change it</h2>
+<div class="guide-table"><table><thead><tr><th scope="col">Control</th><th scope="col">Default</th><th scope="col">Where</th></tr></thead><tbody><tr><th scope="row">Memory and Sources</th><td>On (preview)</td><td>Configuration, Features</td></tr><tr><th scope="row">Memory retrieval and Attention</th><td>On (preview)</td><td>Configuration, Features</td></tr><tr><th scope="row">Background refresh and proofs</th><td>On while both previews are on</td><td>Hub setting <code>memory.bridge</code></td></tr><tr><th scope="row">Brain snapshot</th><td>On</td><td>Hub setting <code>memory.bridge.snapshot</code></td></tr><tr><th scope="row">Proof lifetime</th><td>10 minutes (1 to 30)</td><td>Hub setting <code>memory.bridge.horizon-ms</code></td></tr><tr><th scope="row">Refresh on the Hub schedule</th><td>Selected for new connections</td><td>Each connection in Sources</td></tr><tr><th scope="row">Allow selected evidence in model requests</th><td>Off</td><td>Each connection in Sources</td></tr></tbody></table></div>
+<p class="slide-source"><strong>Source:</strong> The Hub’s feature list and settings.</p>
+</section></div>
+    <p><a href="/features/memory/technical/">Technical reference</a> · <a href="/features/memory/examples/">Worked examples</a> · <a href="/features/catalog/#connected">See Memory and Sources in the feature catalog</a></p></div>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.10</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+</body>
+</html>

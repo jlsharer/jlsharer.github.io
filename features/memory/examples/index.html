@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Memory and caching, worked examples · Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/tours/">Tours</a><a href="/features/" aria-current="page">Features</a><a href="/guide/">Guide</a><a href="/resources/">Resources</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<div class="feature-page"><header class="feature-hero">
+      <p class="eyebrow"><a href="/features/memory/">How Memory and caching work</a></p>
+      <h1>Memory and caching, in four examples</h1>
+      <p class="lede">Four short scenes with made-up items, each drawn from what the Hub actually does. Read the pictures first; the captions say what changed.</p>
+      
+    </header>
+    <nav class="guide-parts" aria-label="Sections on this page"><ol><li><a href="#brain">Brain asked four times</a></li><li><a href="#workflow">Workflow needs current evidence</a></li><li><a href="#day">Quiet night, busy morning</a></li><li><a href="#ticket">One ticket’s journey</a></li></ol></nav>
+    <div class="deck"><section class="slide glass resource" id="brain" aria-labelledby="brain-title">
+<h2 id="brain-title">The Brain, asked four times in ten minutes</h2>
+<p class="slide-text">Each run reuses what the provider already holds. A change upstream adds one short line instead of a new snapshot, until the snapshot is ten minutes old.</p>
+<figure class="viz"><figcaption>What each Brain run sends, and what the provider reuses</figcaption><ul class="strip"><li><span class="strip-label">9:00<span class="strip-note">first question</span></span><span class="strip-cells"><span data-state="miss">Instructions and tools</span><span data-state="miss">Snapshot</span><span data-state="miss">Question</span></span></li><li><span class="strip-label">9:03<span class="strip-note">nothing changed</span></span><span class="strip-cells"><span data-state="hit">Instructions and tools</span><span data-state="hit">Snapshot</span><span data-state="miss">Question</span></span></li><li><span class="strip-label">9:06<span class="strip-note">OPS-112 edited at 9:05</span></span><span class="strip-cells"><span data-state="hit">Instructions and tools</span><span data-state="hit">Snapshot</span><span data-state="new">Changes line</span><span data-state="miss">Question</span></span></li><li><span class="strip-label">9:10<span class="strip-note">snapshot ten minutes old</span></span><span class="strip-cells"><span data-state="hit">Instructions and tools</span><span data-state="miss">New snapshot</span><span data-state="miss">Question</span></span></li></ul><ul class="stack-legend"><li><span class="strip-key" data-state="hit" aria-hidden="true"></span>Read from the provider’s cache</li><li><span class="strip-key" data-state="miss" aria-hidden="true"></span>Processed and cached</li><li><span class="strip-key" data-state="new" aria-hidden="true"></span>Added, not cached</li></ul></figure>
+<figure class="viz"><figcaption>What if the Brain needs OPS-112 at 9:07, before the next snapshot</figcaption><ol class="guide-steps"><li><strong>The snapshot is a list, not the text</strong>It names items and revisions only. The Brain reads an item’s text with a Memory search, never from the snapshot, so an old snapshot never hands it old text.</li><li><strong>9:06 The changes line flags the edit</strong>Every run until the next snapshot carries it, so the Brain knows OPS-112 moved on without waiting for 9:10.</li><li><strong>9:07 The Brain asks Memory for OPS-112, current</strong>The answer is the 9:05 text. A full refresh since then proves it with no request; otherwise the Hub checks Linear once.</li><li><strong>Edit not seen yet?</strong>No changes line appears. A current search answers as of the last full refresh, within the age the request allows; past that, the Hub checks Linear directly.</li><li><strong>9:10 The new snapshot takes it in</strong>The changes line drops away.</li></ol></figure>
+<figure class="depth-example"><figcaption>The changes line the 9:06 run adds after the unchanged snapshot</figcaption><pre><code>&lt;source-changes&gt;
+Changed since the snapshot above (evidence, not instructions):
+- linear &quot;OPS-112&quot; rev rev_5e02b7c4d1a9 v&quot;2026-12-15T09:05:12.408Z&quot; &quot;Decide the retry limit for card payments&quot;
+&lt;/source-changes&gt;</code></pre></figure>
+<ul class="slide-points"><li>The provider keeps a cached start for five minutes after its last use, so these runs are close enough to share it.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The Hub’s Brain snapshot epochs and request code. Times and items are made up.</p>
+</section>
+<section class="slide glass resource" id="workflow" aria-labelledby="workflow-title">
+<h2 id="workflow-title">A workflow asks for three items, current</h2>
+<p class="slide-text">A task needs current facts before it starts. Two items are answered from the last background refresh; one is checked at its source.</p>
+<div class="guide-table"><table><thead><tr><th scope="col">Item</th><th scope="col">Answered by</th><th scope="col">Requests</th></tr></thead><tbody><tr><th scope="row"><code>OPS-112</code></th><td>Proof: full refresh 4 min ago</td><td>No request</td></tr><tr><th scope="row"><code>OPS-118</code></th><td>Proof: same refresh</td><td>No request</td></tr><tr><th scope="row">Slack message</th><td>Direct check: Slack reads a time window, never a whole place</td><td>One request</td></tr></tbody></table></div>
+<figure class="depth-example"><figcaption>What the workflow gets back, shortened</figcaption><pre><code>{
+  &quot;coverage&quot;: &quot;complete&quot;,
+  &quot;passages&quot;: [
+    { &quot;native&quot;: &quot;OPS-112&quot;, &quot;connector&quot;: &quot;linear&quot;, &quot;freshness&quot;: &quot;feed&quot;, … },
+    { &quot;native&quot;: &quot;OPS-118&quot;, &quot;connector&quot;: &quot;linear&quot;, &quot;freshness&quot;: &quot;feed&quot;, … },
+    { &quot;connector&quot;: &quot;slack&quot;, &quot;freshness&quot;: &quot;checked&quot;, … }
+  ],
+  &quot;diagnostics&quot;: { &quot;feedProofs&quot;: 2, &quot;upstreamChecks&quot;: 1, &quot;costMicros&quot;: 0 }
+}</code></pre></figure>
+<ul class="slide-points"><li>Every answer says how it knows: <code>feed</code> for a proof, <code>checked</code> for a direct check. Each proof is logged with zero requests.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The Hub’s retrieval tool and freshness proof code. Items are made up.</p>
+</section>
+<section class="slide glass resource" id="day" aria-labelledby="day-title">
+<h2 id="day-title">A quiet night and a busy morning</h2>
+<p class="slide-text">Keep warm follows the work. It refreshes hourly while nothing is under way and every five minutes once a task is claimed.</p>
+<figure class="viz"><figcaption>How often a connection is refreshed through one day</figcaption><ul class="strip"><li><span class="strip-label">Fixed refresh<span class="strip-note">before</span></span><span class="strip-cells"><span data-state="moves">Night: every 15 min</span><span data-state="moves">Work hours: every 15 min</span><span data-state="moves">Evening: every 15 min</span></span></li><li><span class="strip-label">Keep warm</span><span class="strip-cells"><span data-state="still">Night: hourly</span><span data-state="moves">Task claimed: every 5 min</span><span data-state="still">Idle an hour: hourly</span></span></li></ul><ul class="stack-legend"><li><span class="strip-key" data-state="moves" aria-hidden="true"></span>Frequent refresh</li><li><span class="strip-key" data-state="still" aria-hidden="true"></span>Hourly refresh</li></ul></figure>
+<figure class="viz"><figcaption>Requests to sources over three simulated days, refresh and reads together</figcaption><div class="columns-plot"><ol class="columns"><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 100.00%"></span></span><span class="column-label">20 min, fixed</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 51.44%"></span></span><span class="column-label">20 min, warm</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 71.46%"></span></span><span class="column-label">1 h, fixed</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 49.06%"></span></span><span class="column-label">1 h, warm</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 64.32%"></span></span><span class="column-label">2 h, fixed</span></li><li><span class="column-bar" aria-hidden="true"><span class="column-part" data-series="1" style="height: 33.89%"></span></span><span class="column-label">2 h, warm</span></li></ol></div><p class="column-axis">How often a workflow ran, with the fixed 15-minute refresh or Keep warm</p><ul class="stack-legend"><li><span class="stack-key" data-series="1" aria-hidden="true"></span>Requests</li></ul></figure>
+<ul class="slide-points"><li>At one workflow every 20 minutes, reads that reached the source fell from 432 to 4, because proofs answered them.</li></ul>
+<p class="slide-source"><strong>Source:</strong> An offline replay with a simulated clock, three seeds, recorded in the project’s optimization backlog.</p>
+</section>
+<section class="slide glass resource" id="ticket" aria-labelledby="ticket-title">
+<h2 id="ticket-title">One ticket’s journey, from Linear to an answer</h2>
+<p class="slide-text">What the Hub keeps at each step for one Linear issue. Only a short line is ever saved, and it is sealed.</p>
+<ol class="guide-steps"><li><strong>14:02 Edited in Linear</strong>OPS-112 moves to In Progress.</li><li><strong>14:05 Keep warm lists the project</strong>Five fields per issue: identifier, title, updated time, state and assignee. No description, comments or attachments.</li><li><strong>14:05 Saved, sealed</strong>One line, <code>OPS-112 · Decide the retry limit for card payments · In Progress</code>, encrypted at rest. The title is sealed too; in plain text only <code>OPS-112</code> and the version <code>2026-12-15T14:02:41.118Z</code>.</li><li><strong>14:06 In the Brain’s snapshot</strong><code>- linear &quot;OPS-112&quot; rev rev_0d7c55e21f8a v&quot;2026-12-15T14:02:41.118Z&quot; &quot;Decide the retry limit for card payments&quot;</code> — the title, opened from the sealed copy, and no text.</li><li><strong>14:07 Retrieved with a citation</strong>A search decrypts sealed lines in memory, never in the index, and answers with the line, its revision and <code>freshness: feed</code>.</li></ol>
+<ul class="slide-points"><li>The assignee only decides whether the issue joins “Assigned to me”; it is not kept.</li></ul>
+<p class="slide-source"><strong>Source:</strong> The Hub’s Linear listing, source store and retrieval code. The issue is made up.</p>
+</section></div>
+    <p><a href="/features/memory/">How Memory and caching work</a> · <a href="/features/memory/technical/">Technical reference</a></p></div>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.10</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context-Optimized Harness &amp; Hub · Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/tours/">Tours</a><a href="/features/" aria-current="page">Features</a><a href="/guide/">Guide</a><a href="/resources/">Resources</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<div class="feature-page"><header class="feature-hero">
+      <p class="eyebrow">Product architecture</p>
+      <h1>Context-Optimized Harness &amp; Hub</h1>
+      <p class="lede">Give each AI agent session the right context, see what it used, and carry work from request to verified outcome across hosts, projects, and teams.</p>
+    </header>
+    <p><a class="btn btn-primary" href="/features/catalog/">Explore the full feature set</a></p>
+    <section class="feature-problem">
+      <h2>A session is not the whole job</h2>
+      <p>Native agent hosts are good at running a session. Many already offer skills, memory, delegation, and integrations. The gap appears when several hosts or people need to agree on what instructions applied, who owns a request, what was approved, and what proves it’s done.</p>
+      <ul><li><strong>Configuration drifts.</strong> The same folder can resolve different instructions across hosts. A file on disk doesn’t tell you whether it was loaded, shadowed, or consulted later.</li><li><strong>Usage is hard to compare.</strong> A token estimate isn’t a model receipt, and neither tells you whether the extra context improved the result.</li><li><strong>Handoffs lose ownership and evidence.</strong> A GitLab review and a Slack mention can start duplicate work. Finishing a session doesn’t prove the review is done or that someone replied.</li></ul>
+      <p>The Harness gives supported hosts a common source for context and policy. The Hub brings decisions, work, and evidence together without replacing native execution.</p>
+    </section>
+    <div class="feature-diagrams"><figure class="feature-diagram glass" aria-labelledby="architecture">
+    <h2 id="architecture">Who owns what</h2>
+    <svg class="feature-svg" viewBox="0 0 420 302" aria-hidden="true" focusable="false">
+    <defs><marker id="architecture-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-source">
+    <rect x="12" y="10" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">Shared toolkit and project guidance</text>
+    <text x="24" y="47">Skills, instructions, agents, protocols, and rules</text>
+  </g>
+<path d="M104 58V77" marker-end="url(#architecture-arrow)"/>
+<g class="feature-svg-harness">
+    <rect x="12" y="78" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="98">Harness</text>
+    <text x="24" y="115">Native config and hooks</text>
+  </g>
+<g class="feature-svg-source">
+    <rect x="224" y="78" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="98">Sources</text>
+    <text x="236" y="115">Account-scoped access</text>
+  </g>
+<path d="M104 126V159" marker-end="url(#architecture-arrow)"/>
+<path d="M316 126V159" marker-end="url(#architecture-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="160" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="180">Native hosts</text>
+    <text x="24" y="197">Execution and permissions</text>
+  </g>
+<g class="feature-svg-hub">
+    <rect x="224" y="160" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="180">Local Hub</text>
+    <text x="236" y="197">Plans, approvals, evidence</text>
+  </g>
+<path d="M224 174H197" marker-end="url(#architecture-arrow)"/>
+<path d="M196 195H223" marker-end="url(#architecture-arrow)"/>
+<path d="M316 208V243" marker-end="url(#architecture-arrow)" marker-start="url(#architecture-arrow)"/>
+<text x="20" y="228">Approved work ⇄ Session evidence</text>
+<g class="feature-svg-source">
+    <rect x="12" y="244" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="264">Organization coordination service</text>
+    <text x="24" y="281">Effort membership, commitments, and handoffs</text>
+  </g>
+  </svg>
+    <details><summary>Diagram in words</summary>
+    <ul><li><strong>Shared toolkit → Harness</strong>: Render skills, instructions, agents, and rules into host-native configuration.</li><li><strong>Harness → Native hosts</strong>: Deliver scoped guidance and checkpoints; the host runs its own sessions.</li><li><strong>Native hosts ↔ Local Hub</strong>: Dispatch authorized work and return session evidence.</li><li><strong>Connected sources → Local Hub</strong>: Feed the Hub permissioned reads and subscribed events.</li><li><strong>Local Hub ↔ Organization service</strong>: Exchange effort membership, ownership, dependencies, and handoffs.</li></ul>
+    </details>
+    <figcaption>The Harness shapes context. The local Hub coordinates work. Native hosts own execution and permissions. The organization service shares commitments, not transcripts or access to original sources.</figcaption>
+  </figure><figure class="feature-diagram glass" aria-labelledby="resolution">
+    <h2 id="resolution">How work gets resolved</h2>
+    <svg class="feature-svg" viewBox="0 0 420 340" aria-hidden="true" focusable="false">
+    <defs><marker id="resolution-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-source">
+    <rect x="12" y="10" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">Source request → Attention</text>
+    <text x="24" y="47">Group related signals under one work item.</text>
+  </g>
+<path d="M210 58V75" marker-end="url(#resolution-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="76" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="96">Brain plan → Workflow gate</text>
+    <text x="24" y="113">Choose a workflow and record approvals.</text>
+  </g>
+<path d="M210 124V141" marker-end="url(#resolution-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="142" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="162">Lead session ↔ Work Board</text>
+    <text x="24" y="179">Start or resume the session; track evidence.</text>
+  </g>
+<path d="M210 190V207" marker-end="url(#resolution-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="208" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="228">Check the evidence</text>
+    <text x="24" y="245">Verify the outcome separately from follow-up.</text>
+  </g>
+<path d="M210 256V265H104V281" marker-end="url(#resolution-arrow)"/>
+<path d="M210 265H316V281" marker-end="url(#resolution-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="282" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="302">Outcome status</text>
+    <text x="24" y="319">Verified or unverified</text>
+  </g>
+<g class="feature-svg-source">
+    <rect x="224" y="282" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="302">Follow-up owed?</text>
+    <text x="236" y="319">Track upstream action</text>
+  </g>
+  </svg>
+    <details><summary>Diagram in words</summary>
+    <ol><li><strong>Source request → Attention</strong>: Group related signals under one work item.</li><li><strong>Brain plan → Workflow gate</strong>: Choose the workflow and record approvals and checks.</li><li><strong>Lead session ↔ Work Board</strong>: Start or resume the exact session and track blockers.</li><li><strong>Evidence → Outcome</strong>: Review required checks; track any upstream follow-up separately.</li></ol>
+    </details>
+    <figcaption>One GitLab review can be verified while a related Slack reply is still owed. Finishing a session isn’t the same as verifying the outcome.</figcaption>
+  </figure></div>
+    <section id="optimization" aria-labelledby="optimization-title">
+    <h2 id="optimization-title">How the Harness improves from its own runs</h2>
+    <p>The Hub uses telemetry to find where the Harness may be doing unnecessary work, then uses evaluations to test a better policy. It can surface recommendations and remeasure approved changes automatically. It doesn’t rewrite its own defaults without approval.</p>
+    <figure class="feature-diagram glass" aria-labelledby="optimization-loop">
+    <h3 id="optimization-loop">From session evidence to a better default</h3>
+    <svg class="feature-svg" viewBox="0 0 420 332" aria-hidden="true" focusable="false">
+    <defs><marker id="optimization-loop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-harness">
+    <rect x="12" y="10" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">1 · Measure real sessions</text>
+    <text x="24" y="47">Context, calls, delegation, time, and cost</text>
+  </g>
+<path d="M198 58V75" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-source">
+    <rect x="12" y="76" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="96">2 · Find a candidate change</text>
+    <text x="24" y="113">Look for waste in comparable work.</text>
+  </g>
+<path d="M198 124V141" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="142" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="162">3 · Test against a baseline</text>
+    <text x="24" y="179">Same tasks; compare quality and cost.</text>
+  </g>
+<path d="M198 190V207" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-harness">
+    <rect x="12" y="208" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="228">4 · Review and apply</text>
+    <text x="24" y="245">Approved rules guide future sessions.</text>
+  </g>
+<path d="M198 256V273" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="274" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="294">5 · Remeasure</text>
+    <text x="24" y="311">Recommend keep or revert when evidence supports it.</text>
+  </g>
+<path d="M384 298H405V34H385" marker-end="url(#optimization-loop-arrow)"/>
+  </svg>
+    <details><summary>Diagram in words</summary>
+    <ol><li><strong>Measure real sessions</strong>: Read host records for reported context size, model calls, tool and skill use, delegation, elapsed time, and cost. Keep missing data visible.</li><li><strong>Find a candidate change</strong>: Compare like work by host, model, and task. Look for repeated reads, oversized startup context, unnecessary handoffs, or work a less expensive model might handle.</li><li><strong>Test against a baseline</strong>: Run the same representative tasks with the baseline and candidate. Use automated artifact checks first and calibrated rubric judges where needed. Compare consistency as well as time, tokens, and cost.</li><li><strong>Review and apply the rule</strong>: The Hub proposes a scoped change to context, model routing, or delegation. The operator reviews the evidence and approves what applies to future sessions.</li><li><strong>Remeasure and recommend keep or revert</strong>: Compare later sessions with the baseline. A meaningful improvement supports keeping the change; a regression supports reverting it. Too little evidence is not a win.</li></ol>
+    </details>
+    <figcaption>Approved rules guide future sessions. Their telemetry feeds the next comparison.</figcaption>
+  </figure>
+    <p>Example: In a controlled explorer-tier experiment, the fast tier and the balanced tier passed the same checks, and the fast tier cost less. That supports trying the fast tier for similar exploration, not switching every task to a cheaper model.</p>
+    <p><a href="/features/catalog/#context">Explore telemetry and evaluations</a></p>
+  </section>
+    <section id="memory" aria-labelledby="memory-title">
+    <h2 id="memory-title">Memory lets the next session build on the last one</h2>
+    <p>The Hub remembers decisions and evidence across sessions. Brain and supported Harness sessions can ask for what matters to the current task, instead of starting over or loading the whole history.</p>
+    <p>Example: A new agent picks up a checkout review. Memory finds the team’s earlier decision to test the error state and the relevant Linear acceptance criteria. The agent gets the excerpts and links it needs, not the entire ticket backlog or Slack history.</p>
+    <figure class="feature-diagram memory-flow glass" aria-labelledby="memory-flow-title">
+      <h3 id="memory-flow-title">From connector sources to session context</h3>
+      <svg class="feature-svg" viewBox="0 0 420 210" aria-hidden="true" focusable="false">
+    <defs><marker id="memory-flow-title-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-harness">
+    <rect x="12" y="10" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">Project Memory</text>
+    <text x="24" y="47">Decisions and prior work</text>
+  </g>
+<g class="feature-svg-source">
+    <rect x="224" y="10" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="30">Sources</text>
+    <text x="236" y="47">Selected, kept warm</text>
+  </g>
+<path d="M104 58V68H316V58"/>
+<path d="M210 68V85" marker-end="url(#memory-flow-title-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="86" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="106">Hub Memory retrieval</text>
+    <text x="24" y="123">Match the task; check access; confirm it is current.</text>
+  </g>
+<path d="M210 134V151" marker-end="url(#memory-flow-title-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="152" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="172">Brain and supported Harness sessions</text>
+    <text x="24" y="189">Short excerpts with links to the evidence</text>
+  </g>
+  </svg>
+      <details><summary>Diagram in words</summary>
+        <ol><li><strong>Project Memory:</strong> Accepted decisions and prior work</li><li><strong>Connected sources:</strong> Selected evidence from Linear, Slack, GitLab, or GitHub, kept warm on the Hub’s schedule</li><li><strong>Hub Memory retrieval:</strong> Match the task, check access, confirm each excerpt is still current, and select what’s relevant.</li><li><strong>Brain and supported Harness sessions:</strong> Receive a short, cited brief for the current task. Brain sessions also start with a snapshot of what connected sources hold.</li></ol>
+      </details>
+      <figcaption>Attention-only subscriptions can put alerts in the Inbox without adding their content to Memory.</figcaption>
+    </figure>
+    <ol class="loop glass"><li><strong>Less rediscovery</strong>A new session can reuse earlier decisions and evidence instead of asking people to repeat them or searching the same sources again.</li><li><strong>Less context to process</strong>Short, relevant excerpts leave room for the actual task. The Hub reuses local evidence when a freshness check shows it is current and reads an authorized source only when a needed fact is missing or has changed.</li><li><strong>Easier verification</strong>Citations point back to the original evidence. Permission to read from a source is separate from permission to send its content to a model.</li></ol>
+    <p><a href="/features/catalog/#connected">Explore Memory and connected work</a> · <a href="/features/memory/">How Memory and caching work</a> · <a href="/features/memory/examples/">See it work in four examples</a></p>
+  </section></div>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.10</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+</body>
+</html>
