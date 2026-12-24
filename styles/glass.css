@@ -1,0 +1,43 @@
+/* Atlas glass: the projection modal's palette, panel fill and glow, shared
+   by the hub app (workstation.css) and the public download site
+   (site/styles/site.css, public site D13). Change a value here and both
+   follow. Everything is a custom property, so importing this file changes
+   nothing until a rule reads it. */
+
+:root {
+  --atlas-glass-fg: #e9f5fb;
+  --atlas-glass-muted: #abc4d3;
+  --atlas-glass-panel: #0c2537;
+  --atlas-glass-panel-2: #0b1e2c;
+  --atlas-glass-border: #375c71;
+  --atlas-glass-accent: #76edff;
+  --atlas-glass-hover: #193c4f;
+  --atlas-glass-term: #091721;
+  /* The rest of the kit's color tokens, so a page inside the modal (the
+     Overview's meters, charts and status words) reads on glass whatever
+     the system theme is (BUG-0364). */
+  --atlas-glass-bg: #0a1d2b;
+  --atlas-glass-fg-2: #cfe3ee;
+  --atlas-glass-subtle: #9bb6c6;
+  --atlas-glass-accent-hover: #a3f3ff;
+  --atlas-glass-accent-fg: #061620;
+  --atlas-glass-accent-soft: #123247;
+  --atlas-glass-ok: #58cf86;
+  --atlas-glass-warn: #f0b54a;
+  --atlas-glass-bad: #ff8178;
+  --atlas-glass-bad-fg: #0b1e2c;
+  --atlas-glass-ring: rgba(118, 237, 255, 0.35);
+  --atlas-glass-grid: #1d3a4c;
+  --atlas-glass-baseline: #375c71;
+
+  /* Opaque fill for a modal over the scene. */
+  --atlas-glass-fill: linear-gradient(125deg, #183e50, #0c2537 44%, #0a1d2b);
+  /* See-through fill for panels over a page background. */
+  --atlas-glass-fill-translucent: linear-gradient(
+    125deg,
+    #183e50cc,
+    #0c2537cc 44%,
+    #0a1d2bcc
+  );
+  --atlas-glass-glow: 0 0 22px #58dff53a, inset 0 0 20px #53d9ef1b;
+}

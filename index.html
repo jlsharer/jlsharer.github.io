@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/" aria-current="page">Home</a><a href="/tours/">Tours</a><a href="/features/">Features</a><a href="/guide/">Guide</a><a href="/resources/">Resources</a><a href="/download/">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<section class="hero">
+<div>
+<div class="eyebrow">Desktop app · free</div>
+<h1>Make every coding agent faster and cheaper, from its own telemetry.</h1>
+<p class="lede">Harness hub reads the session records Claude Code, Codex and OpenCode already keep: tokens, cache hits, cost and time. It finds where they go to waste, tests a fix, and keeps only what the numbers prove. It runs on your machine; nothing leaves it.</p>
+<div class="download">
+<a class="btn btn-primary" href="/download/" data-os-button><span aria-hidden="true">↓</span><span data-os-label>See all downloads</span></a>
+<a href="/download/">Other systems</a>
+</div>
+<p class="fine">v0.1.11 · December 20, 2026 · <span data-os-fine>Desktop app for Windows, macOS and Linux</span> · <a href="/releases/">Release notes</a> · <a href="/license/">License</a></p>
+</div>
+<div class="shot glass"><img src="/images/hero-deck.webp" alt="The Atlas Projects level: three projects on the deck around the Brain, each with how many of its goals need you and how many sessions are running." loading="lazy"><a class="play" href="/tours/" aria-label="Watch the tours"><span aria-hidden="true">▶</span><em>Watch the tours</em></a></div>
+</section>
+<section>
+<h2>From session telemetry to a measured gain</h2>
+<ol class="loop glass">
+<li><strong>Measure</strong>Every session&#39;s tokens, cache, cost and time, per host and model.</li>
+<li><strong>Find</strong>Where they leak: oversized prompts, uncached prefixes, long tool output.</li>
+<li><strong>Test</strong>Try a change on your own tasks, within a budget you set.</li>
+<li><strong>Keep</strong>Apply it only when quality holds and the saving is real.</li>
+</ol>
+</section>
+<section id="optimization" aria-labelledby="optimization-title">
+    <h2 id="optimization-title">How the Harness improves from its own runs</h2>
+    <p>The Hub uses telemetry to find where the Harness may be doing unnecessary work, then uses evaluations to test a better policy. It can surface recommendations and remeasure approved changes automatically. It doesn’t rewrite its own defaults without approval.</p>
+    <figure class="feature-diagram glass" aria-labelledby="optimization-loop">
+    <h3 id="optimization-loop">From session evidence to a better default</h3>
+    <svg class="feature-svg" viewBox="0 0 420 332" aria-hidden="true" focusable="false">
+    <defs><marker id="optimization-loop-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-harness">
+    <rect x="12" y="10" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">1 · Measure real sessions</text>
+    <text x="24" y="47">Context, calls, delegation, time, and cost</text>
+  </g>
+<path d="M198 58V75" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-source">
+    <rect x="12" y="76" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="96">2 · Find a candidate change</text>
+    <text x="24" y="113">Look for waste in comparable work.</text>
+  </g>
+<path d="M198 124V141" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="142" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="162">3 · Test against a baseline</text>
+    <text x="24" y="179">Same tasks; compare quality and cost.</text>
+  </g>
+<path d="M198 190V207" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-harness">
+    <rect x="12" y="208" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="228">4 · Review and apply</text>
+    <text x="24" y="245">Approved rules guide future sessions.</text>
+  </g>
+<path d="M198 256V273" marker-end="url(#optimization-loop-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="274" width="372" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="294">5 · Remeasure</text>
+    <text x="24" y="311">Recommend keep or revert when evidence supports it.</text>
+  </g>
+<path d="M384 298H405V34H385" marker-end="url(#optimization-loop-arrow)"/>
+  </svg>
+    <details><summary>Diagram in words</summary>
+    <ol><li><strong>Measure real sessions</strong>: Read host records for reported context size, model calls, tool and skill use, delegation, elapsed time, and cost. Keep missing data visible.</li><li><strong>Find a candidate change</strong>: Compare like work by host, model, and task. Look for repeated reads, oversized startup context, unnecessary handoffs, or work a less expensive model might handle.</li><li><strong>Test against a baseline</strong>: Run the same representative tasks with the baseline and candidate. Use automated artifact checks first and calibrated rubric judges where needed. Compare consistency as well as time, tokens, and cost.</li><li><strong>Review and apply the rule</strong>: The Hub proposes a scoped change to context, model routing, or delegation. The operator reviews the evidence and approves what applies to future sessions.</li><li><strong>Remeasure and recommend keep or revert</strong>: Compare later sessions with the baseline. A meaningful improvement supports keeping the change; a regression supports reverting it. Too little evidence is not a win.</li></ol>
+    </details>
+    <figcaption>Approved rules guide future sessions. Their telemetry feeds the next comparison.</figcaption>
+  </figure>
+    <p>Example: In a controlled explorer-tier experiment, the fast tier and the balanced tier passed the same checks, and the fast tier cost less. That supports trying the fast tier for similar exploration, not switching every task to a cheaper model.</p>
+    <p><a href="/features/catalog/#context">Explore telemetry and evaluations</a></p>
+  </section>
+<section id="memory" aria-labelledby="memory-title">
+    <h2 id="memory-title">Memory lets the next session build on the last one</h2>
+    <p>The Hub remembers decisions and evidence across sessions. Brain and supported Harness sessions can ask for what matters to the current task, instead of starting over or loading the whole history.</p>
+    <p>Example: A new agent picks up a checkout review. Memory finds the team’s earlier decision to test the error state and the relevant Linear acceptance criteria. The agent gets the excerpts and links it needs, not the entire ticket backlog or Slack history.</p>
+    <figure class="feature-diagram memory-flow glass" aria-labelledby="memory-flow-title">
+      <h3 id="memory-flow-title">From connector sources to session context</h3>
+      <svg class="feature-svg" viewBox="0 0 420 210" aria-hidden="true" focusable="false">
+    <defs><marker id="memory-flow-title-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><polygon points="0 0 8 4 0 8"/></marker></defs>
+    <g class="feature-svg-harness">
+    <rect x="12" y="10" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="30">Project Memory</text>
+    <text x="24" y="47">Decisions and prior work</text>
+  </g>
+<g class="feature-svg-source">
+    <rect x="224" y="10" width="184" height="48" rx="8"/>
+    <text class="feature-svg-label" x="236" y="30">Sources</text>
+    <text x="236" y="47">Selected, kept warm</text>
+  </g>
+<path d="M104 58V68H316V58"/>
+<path d="M210 68V85" marker-end="url(#memory-flow-title-arrow)"/>
+<g class="feature-svg-hub">
+    <rect x="12" y="86" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="106">Hub Memory retrieval</text>
+    <text x="24" y="123">Match the task; check access; confirm it is current.</text>
+  </g>
+<path d="M210 134V151" marker-end="url(#memory-flow-title-arrow)"/>
+<g class="feature-svg-host">
+    <rect x="12" y="152" width="396" height="48" rx="8"/>
+    <text class="feature-svg-label" x="24" y="172">Brain and supported Harness sessions</text>
+    <text x="24" y="189">Short excerpts with links to the evidence</text>
+  </g>
+  </svg>
+      <details><summary>Diagram in words</summary>
+        <ol><li><strong>Project Memory:</strong> Accepted decisions and prior work</li><li><strong>Connected sources:</strong> Selected evidence from Linear, Slack, GitLab, or GitHub, kept warm on the Hub’s schedule</li><li><strong>Hub Memory retrieval:</strong> Match the task, check access, confirm each excerpt is still current, and select what’s relevant.</li><li><strong>Brain and supported Harness sessions:</strong> Receive a short, cited brief for the current task. Brain sessions also start with a snapshot of what connected sources hold.</li></ol>
+      </details>
+      <figcaption>Attention-only subscriptions can put alerts in the Inbox without adding their content to Memory.</figcaption>
+    </figure>
+    <ol class="loop glass"><li><strong>Less rediscovery</strong>A new session can reuse earlier decisions and evidence instead of asking people to repeat them or searching the same sources again.</li><li><strong>Less context to process</strong>Short, relevant excerpts leave room for the actual task. The Hub reuses local evidence when a freshness check shows it is current and reads an authorized source only when a needed fact is missing or has changed.</li><li><strong>Easier verification</strong>Citations point back to the original evidence. Permission to read from a source is separate from permission to send its content to a model.</li></ol>
+    <p><a href="/features/catalog/#connected">Explore Memory and connected work</a> · <a href="/features/memory/">How Memory and caching work</a> · <a href="/features/memory/examples/">See it work in four examples</a></p>
+  </section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Measure</span><h3>Every session, measured</h3><p>Open any session and see what it costs while it runs. Read from the records your tools already write: no proxy, no extra calls.</p></div>
+<div class="row-media two"><img src="/images/telemetry-full.webp" alt="The perf analyst&#39;s workstation over its goal&#39;s deck with its context details open: context use, cache reads and the token breakdown." loading="lazy"><img src="/images/telemetry-details.webp" alt="The workstation&#39;s context details for one session: context window use, cache reads and the token breakdown by kind." loading="lazy"></div>
+<ul class="callouts"><li><strong>Context and window</strong>How much of the model&#39;s window the session holds, and where compaction starts.</li><li><strong>Host, provider and model</strong>What the agent is doing, on which host, provider and model, read together.</li><li><strong>Cost and cache</strong>Cost so far at API list price, and the share of input read from cache.</li><li><strong>Where tokens went</strong>Cache reads, input and output for the whole session.</li></ul>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Find</span><h3>Waste, found and sized</h3><p>The hub reads your past sessions and names what leaks, with a ceiling on what fixing it could save, before you spend anything.</p></div>
+<div class="row-media"><img src="/images/waste.webp" alt="Health&#39;s waste check, opened over the Atlas deck: the ceiling each lever could save, read from the hosts&#39; own transcripts over the last 14 days." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Test and keep</span><h3>Evidence-based optimizations</h3><p>The Brain proposes routing, context and skill changes with the experiment results behind each, tests them on your own tasks and tracks what each one saved. Turn on autonomous monitoring and it watches your sessions on a schedule, runs the analysis itself and brings its findings to your inbox, within the budget you set. You decide what to keep.</p></div>
+<div class="panels"><div class="panel-col"><figure class="panel wide"><img src="/images/ev-experiments.webp" alt="Health&#39;s recommendations, opened over the Atlas deck: each names its lever, the experiment that decided it on your setup and the measured change with its interval." loading="lazy"><figcaption><strong>Evidence, sorted by what it settles</strong> Each experiment is filed as a clear effect, no difference or not settled yet, with its cost change and interval.</figcaption></figure><figure class="panel"><img src="/images/ev-changelog.webp" alt="The Evidence page, opened over the Atlas deck: experiments grouped by clear effects, equivalence, not settled yet and smoke checks, each with its interval." loading="lazy"><figcaption><strong>Recommendations from your sessions</strong> Each names the lever it would change and the experiment behind it, then Run experiment or Apply.</figcaption></figure></div><figure class="panel tall"><img src="/images/ev-estimates.webp" alt="The Brain&#39;s functions and spending limits in the Configuration modal over the Atlas deck: each function&#39;s cost for one run at API list price, its basis and optional caps per window." loading="lazy"><figcaption><strong>Costs before you run</strong> Each Brain function shows its estimated cost per run at API list price, and the budget caps what it may spend.</figcaption></figure></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">See it all</span><h3>All your agents, on one deck</h3><p>Step into a goal and its agents stand around the Brain, each at its place with its role and task. The goal&#39;s tasks sit in Plan, Build, Review, Gate and Landed around the rim, so you see what is moving and what waits for you.</p></div>
+<div class="row-media"><img src="/images/goal-deck.webp" alt="One goal at level 3 of the Atlas deck: its six agents on the inner track around the Brain, and its tasks in the Plan, Build, Review, Gate and Landed stages on the outer track." loading="lazy"></div>
+<div class="row-split"><figure class="panel"><img src="/images/agent-close.webp" alt="The perf analyst on Codex with gpt-6.1-sol, opened from its place on the deck: its task, context, cache share and list-price cost." loading="lazy"><figcaption><strong>One agent at a glance</strong> Select an agent for its host, model, context and cache hit, without leaving the deck.</figcaption></figure><figure class="panel"><img src="/images/workstation.webp" alt="The API builder&#39;s workstation on Claude Code, opened over its goal&#39;s deck: its chat, tools and context use." loading="lazy"><figcaption><strong>Open a workstation</strong> Its chat and terminal, the same view as the session in the Workspace.</figcaption></figure></div>
+<ul class="callouts"><li><strong>What needs you, first</strong>A question or a permission waiting shows on the deck and in the bar above it.</li><li><strong>Parallel work, side by side</strong>Six agents on one goal, each in its own worktree, without tab hunting.</li><li><strong>What is stuck or landing</strong>Each stage counts its tasks, so work waiting in review or at the gate stands out.</li><li><strong>One click into a session</strong>Open a workstation for its chat and terminal.</li></ul>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Plan</span><h3>From the whole operation down to one task</h3><p>The overview deck shows everything the hub runs: the Brain, your projects, experiments and schedules, and how much is waiting for you. Step into Projects, then into a goal to see its stages, and open its work board to follow each task and the agent on it.</p></div>
+<div class="row-media"><img src="/images/overview-deck.webp" alt="The graphite Atlas Overview with the Brain at the center, its surrounding nodes and a count of what needs you." loading="lazy"></div>
+<div class="row-split"><figure class="panel"><img src="/images/goal-stages.webp" alt="The Build stage of a goal, opened over its deck: each task being built, with its state." loading="lazy"><figcaption><strong>A goal&#39;s stages</strong> Open a stage to list its tasks, each with its state.</figcaption></figure><figure class="panel"><img src="/images/goal-board.webp" alt="The work board for one goal: its six tasks, each with its state and the agent working on it." loading="lazy"><figcaption><strong>A goal&#39;s work board</strong> Every task with its state and its agents, from in progress to in review.</figcaption></figure></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Control</span><h3>You decide what agents may do</h3><p>Autonomy sets what may run without asking: tool calls in your coding tools, actions the hub takes and functions the Brain runs. Each rule is Allow, Ask or Deny, narrower layers refine broader ones, and a few built-in limits can never be loosened.</p></div>
+<div class="row-media"><img src="/images/autonomy.webp" alt="The Autonomy page, opened over the Atlas deck: rules that allow, ask or deny each kind of tool call, grouped by layer, with the built-in limits no rule can loosen." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Remember</span><h3>Memory that outlasts a session</h3><p>Decisions an agent makes are kept with the project, goal and task they were made in, and with the source passage each one cites. A later session, on any of your coding tools, recalls them instead of working them out again. The dashboard shows how each source read was answered and what the saved copies use. In preview and on by default: turn it off under Configuration, Features.</p></div>
+<div class="row-media"><img src="/images/memory.webp" alt="The Memory dashboard, opened over the Atlas deck: how source reads were answered, what the saved copies use on disk, and the project, goal and task each memory entry was written in." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Connect</span><h3>One list of connections for every agent</h3><p>Sources keeps the MCP servers, issue trackers and websites your agents read from in one registry. Set a connection once and every host inherits it, or give one host its own. Every change is shown as a plan before it is applied, and a credential is never displayed. In preview, with Memory.</p></div>
+<div class="row-media"><img src="/images/sources.webp" alt="The Sources page, opened over the Atlas deck: every connection in one registry, with its kind, who manages it and which coding agents inherit it." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Follow</span><h3>Background work, in view</h3><p>Agents start commands, monitors and helper agents that keep running while they work. The Tasks panel lists each one with its state and live output, and Stop asks through the same Autonomy rules as everything else.</p></div>
+<div class="row-media"><img src="/images/tasks.webp" alt="A workstation&#39;s Tasks tool over the Atlas deck: the background commands the session started, each with its state, and one opened to its details, live output and a Stop button." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Protect</span><h3>Security findings, tracked to a fix</h3><p>Scans and isolated reviews of your repository feed one Security tab: open findings by severity, new against fixed each week, where they sit and how long they take to fix. Each finding keeps its triage decision and its reason. In preview.</p></div>
+<div class="row-media"><img src="/images/security.webp" alt="Health&#39;s Security tab, opened over the Atlas deck: findings by severity, new and fixed over time, and each finding with its place, scanner and triage state." loading="lazy"></div>
+</section>
+<section class="row glass">
+<div class="row-head"><span class="kicker">Learn</span><h3>Context and harness engineering, explained</h3><p>A guide in slides to how any coding agent works: the context window, why every turn is paid for again, and the techniques that keep agents cheap and sharp, with measurements where they exist. It starts from the basics and needs no background. The <a href="/resources/">resources pages</a> put Claude Code, Codex and OpenCode side by side: what each sends before you type, and how each uses the prompt cache.</p></div>
+<p class="row-action"><a class="btn" href="/guide/">Read the harness guide</a></p>
+</section>
+<div class="reqs glass"><span><strong>Needs</strong> one of Claude Code, Codex or OpenCode</span><span><strong>Windows</strong> 10 or 11; tools in Windows or WSL</span><span><strong>macOS</strong> 13 or later, Apple Silicon</span><span><strong>Linux</strong> x86-64 AppImage or .deb</span></div>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.11</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+<script type="application/json" id="os-data">{"windows":{"button":"Download for Windows","fine":"Windows 10 or 11, 64-bit","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.11/Harness.hub_0.1.11_x64-setup.exe"},"mac":{"button":"Download for macOS","fine":"macOS 13+, Apple Silicon","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.11/Harness.hub_0.1.11_aarch64.dmg"},"linux":{"button":"Download for Linux","fine":"AppImage, x86-64","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.11/Harness.hub_0.1.11_amd64.AppImage"},"other":{"button":"See all downloads","fine":"Desktop app for Windows, macOS and Linux","url":"/download/"}}</script>
+<script src="/os.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,369 @@
+/* Design tokens for the hub app and the dashboard (hub feedback D3, D6).
+   Both stylesheets import this one file: the hub serves it at
+   /ui/tokens.css and the dashboard at tokens.css beside app.css. Change a
+   colour, radius or spacing here, never in a view's stylesheet.
+
+   Dark mode follows the system unless the header's theme button sets
+   data-theme on <html>; the dark values are declared for both. */
+
+/* ---------------------------------------------- surfaces, text, status */
+
+:root {
+  /* Resolve action colors at the theme root. Projection glass remaps the
+     surface tokens further down, but decisions keep the user's theme. */
+  --action-primary: var(--accent);
+  --action-primary-fg: var(--accent-fg);
+  --action-primary-hover: var(--accent-hover);
+  --action-danger: var(--bad);
+  --action-panel: var(--panel);
+  --action-fg: var(--fg);
+  --action-hover: var(--hover);
+  --action-border: var(--border);
+  --action-border-strong: var(--border-strong);
+  --bg: #f3f5f9;
+  --panel: #ffffff;
+  --panel-2: #f7f9fc;
+  --hover: #edf1f7;
+  --fg: #111827;
+  --fg-2: #374151;
+  --muted: #566176;
+  --subtle: #5b667b;
+  --border: #d5dce8;
+  --border-strong: #b9c3d4;
+  --accent: #0b7d70;
+  --accent-hover: #096a5f;
+  --accent-fg: #ffffff;
+  --accent-soft: #e0f5f1;
+  --ok: #15803d;
+  --warn: #b45309;
+  --bad: #c42b2b;
+  --bad-fg: #ffffff;
+  --ring: rgb(11 125 112 / 30%);
+  --shadow: 0 4px 14px rgb(15 23 42 / 10%);
+  --shadow-lg: 0 18px 50px rgb(15 23 42 / 22%);
+  /* Chart chrome and categorical slots, in fixed order (dataviz palette). */
+  --chart-surface: #ffffff;
+  --grid: #e5eaf2;
+  --baseline: #b9c3d4;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --series-5: #e87ba4;
+  --series-6: #008300;
+  --series-7: #6250d6;
+  --series-8: #e34948;
+  --chart-1: var(--series-1);
+  --chart-2: #86b6ef;
+  --chart-3: var(--series-8);
+  /* Severity: one ordinal ramp, critical to info (security review D8).
+     Validated with the dataviz validator's --ordinal checks in both themes;
+     the heatmap steps and their label inks reuse it. new and fixed are the
+     diverging pair (red and blue poles), not status colours. */
+  --sev-critical: #8f1d24;
+  --sev-high: #b82f33;
+  --sev-medium: #d4585a;
+  --sev-low: #e58183;
+  --sev-info: #eca3a4;
+  --heat-1: var(--sev-info);
+  --heat-2: var(--sev-medium);
+  --heat-3: var(--sev-high);
+  --heat-4: var(--sev-critical);
+  --heat-ink-1: #15171c;
+  --heat-ink-2: #15171c;
+  --heat-ink-3: #ffffff;
+  --heat-ink-4: #ffffff;
+  --new: #d03b3b;
+  --fixed: #2a78d6;
+  --radius: 10px;
+  --radius-sm: 8px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --gap: 16px;
+  --rail: 232px;
+  color-scheme: light;
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1120;
+    --panel: #131b2e;
+    --panel-2: #192238;
+    --hover: #1f2a44;
+    --fg: #e9eef8;
+    --fg-2: #c9d3e6;
+    --muted: #9aa7bf;
+    --subtle: #8d9ab3;
+    --border: #28344d;
+    --border-strong: #3a4865;
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-fg: #042f2e;
+    --accent-soft: #12343a;
+    --ok: #4ade80;
+    --warn: #ffb224;
+    --bad: #ff6b6b;
+    --bad-fg: #1c0505;
+    --ring: rgb(45 212 191 / 40%);
+    --shadow: 0 6px 18px rgb(0 0 0 / 35%);
+    --shadow-lg: 0 18px 50px rgb(0 0 0 / 45%);
+    --chart-surface: #131b2e;
+    --grid: #232e45;
+    --baseline: #3a4865;
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #0ca30c;
+    --series-7: #9085e9;
+    --series-8: #e66767;
+    --chart-2: #1c5cab;
+    --sev-critical: #f9bcb9;
+    --sev-high: #ee8f8c;
+    --sev-medium: #d86a69;
+    --sev-low: #b04a4c;
+    --sev-info: #8a3a3d;
+    --heat-ink-1: #ffffff;
+    --heat-ink-2: #15171c;
+    --heat-ink-3: #15171c;
+    --heat-ink-4: #15171c;
+    --new: #e66767;
+    --fixed: #3987e5;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --panel: #131b2e;
+  --panel-2: #192238;
+  --hover: #1f2a44;
+  --fg: #e9eef8;
+  --fg-2: #c9d3e6;
+  --muted: #9aa7bf;
+  --subtle: #8d9ab3;
+  --border: #28344d;
+  --border-strong: #3a4865;
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-fg: #042f2e;
+  --accent-soft: #12343a;
+  --ok: #4ade80;
+  --warn: #ffb224;
+  --bad: #ff6b6b;
+  --bad-fg: #1c0505;
+  --ring: rgb(45 212 191 / 40%);
+  --shadow: 0 6px 18px rgb(0 0 0 / 35%);
+  --shadow-lg: 0 18px 50px rgb(0 0 0 / 45%);
+  --chart-surface: #131b2e;
+  --grid: #232e45;
+  --baseline: #3a4865;
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #0ca30c;
+  --series-7: #9085e9;
+  --series-8: #e66767;
+  --chart-2: #1c5cab;
+  --sev-critical: #f9bcb9;
+  --sev-high: #ee8f8c;
+  --sev-medium: #d86a69;
+  --sev-low: #b04a4c;
+  --sev-info: #8a3a3d;
+  --heat-ink-1: #ffffff;
+  --heat-ink-2: #15171c;
+  --heat-ink-3: #15171c;
+  --heat-ink-4: #15171c;
+  --new: #e66767;
+  --fixed: #3987e5;
+  color-scheme: dark;
+}
+
+/* -------------------------------------------------------- host colours */
+
+/* Study 703fa73c: opaque reading surfaces; teal marks selection, amber
+   marks values. Keep the dark severity ramp and categorical chart slots. */
+:root[data-theme="atlas"] {
+  --bg: #0b1921;
+  --panel: #112630;
+  --panel-2: #193440;
+  --hover: #22434e;
+  --fg: #edf5f1;
+  --fg-2: #c9dbdb;
+  --muted: #a5bdc0;
+  --subtle: #9bb2b6;
+  --border: #34515d;
+  --border-strong: #65858d;
+  --accent: #83ddd4;
+  --accent-hover: #abefe7;
+  --accent-fg: #0b1921;
+  --accent-soft: #1d4447;
+  --ok: #a5ddb5;
+  --warn: #f0ca84;
+  --bad: #ffa8a0;
+  --file-value: var(--warn);
+  --ring: rgb(131 221 212 / 48%);
+  --chart-surface: var(--panel);
+  --grid: var(--border);
+  --baseline: var(--border-strong);
+  --series-1: var(--accent);
+  --chart-2: #579ca4;
+  --atlas-glass-accent: var(--accent);
+  --atlas-glass-panel: var(--panel);
+  --atlas-glass-bg: var(--bg);
+  --atlas-glass-accent-soft: var(--accent-soft);
+}
+
+:root {
+  --host-claude: #c4622d;
+  --host-codex: #2f62e0;
+  --host-opencode: #1f8a5b;
+  --host-grok: #7b5cf0;
+  --host-other: #8a8f98;
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --host-claude: #e8875a;
+    --host-codex: #6f9bff;
+    --host-opencode: #4cc68e;
+    --host-grok: #a993ff;
+    --host-other: #9aa0aa;
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --host-claude: #e8875a;
+  --host-codex: #6f9bff;
+  --host-opencode: #4cc68e;
+  --host-grok: #a993ff;
+  --host-other: #9aa0aa;
+}
+
+/* ------------------------------------------- map layers and the grid */
+
+:root {
+  --hue-brain: #27324a;
+  --hue-work: #2563eb;
+  --hue-hosts: #7c3aed;
+  --hue-models: #0d9488;
+  --hue-insights: #b45309;
+  --hue-memory: #be185d;
+  --hue-system: #475569;
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --hue-brain: #dfe6ff;
+    --hue-work: #5b9cff;
+    --hue-hosts: #a78bfa;
+    --hue-models: #2dd4bf;
+    --hue-insights: #f5b84a;
+    --hue-memory: #f472b6;
+    --hue-system: #94a3b8;
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --hue-brain: #dfe6ff;
+  --hue-work: #5b9cff;
+  --hue-hosts: #a78bfa;
+  --hue-models: #2dd4bf;
+  --hue-insights: #f5b84a;
+  --hue-memory: #f472b6;
+  --hue-system: #94a3b8;
+}
+
+/* ------------------------- modules, Brain states, glass and motion */
+
+/* Hub experience redesign D2, D6, D16. Category and state colours are
+   checked for contrast on the panel in both themes
+   (packages/app/src/features/shell/tests/unit/palette.test.ts). Blue and violet read
+   alike to a red-green colour-blind eye, and so do the three warm states,
+   so a category always carries its glyph and name and a state always
+   carries an icon and a label. Glass is Atlas's and is dark in every theme. */
+:root {
+  --cat-core: #0b7d70;
+  --cat-work: #2563eb;
+  --cat-know: #7c3aed;
+  --cat-evid: #15803d;
+  --cat-setup: #475569;
+  --state-rest: #0b7d70;
+  --state-active: #0b7d70;
+  --state-needs: #b45309;
+  --state-urgent: #c2410c;
+  --state-failed: #c42b2b;
+  --state-off: #64748b;
+  --state-ink: #ffffff;
+  --glass-panel: rgb(11 17 32 / 74%);
+  --glass-solid: #0f1626;
+  --glass-line: rgb(148 163 184 / 24%);
+  --glass-text: #e9eef8;
+  --glass-dim: #9aa7bf;
+  --glass-blur: blur(18px) saturate(1.3);
+  --glass-blur-sheet: blur(22px) saturate(1.3);
+  --glass-shadow: 0 18px 50px rgb(0 0 0 / 45%);
+  --move-fast: 0.2s;
+  --move-sheet: 0.4s;
+  --move-expand: 0.5s;
+  --ease-move: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Without blur, or when the operator asks for less transparency, glass is
+   solid so text over the scene stays readable (hub experience redesign A9,
+   AT27). */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root {
+    --glass-panel: var(--glass-solid);
+    --glass-blur: none;
+    --glass-blur-sheet: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-panel: var(--glass-solid);
+    --glass-blur: none;
+    --glass-blur-sheet: none;
+  }
+}
+
+@media not all and (prefers-color-scheme: light) {
+  :root:not([data-theme="light"]) {
+    --cat-core: #2dd4bf;
+    --cat-work: #60a5fa;
+    --cat-know: #a78bfa;
+    --cat-evid: #4ade80;
+    --cat-setup: #94a3b8;
+    --state-rest: #3de8d2;
+    --state-active: #3de8d2;
+    --state-needs: #ffb224;
+    --state-urgent: #ff7d1a;
+    --state-failed: #ff4d4d;
+    --state-off: #64748b;
+    --state-ink: #1c1300;
+  }
+}
+
+:root[data-theme="atlas"],
+:root[data-theme="dark"] {
+  --cat-core: #2dd4bf;
+  --cat-work: #60a5fa;
+  --cat-know: #a78bfa;
+  --cat-evid: #4ade80;
+  --cat-setup: #94a3b8;
+  --state-rest: #3de8d2;
+  --state-active: #3de8d2;
+  --state-needs: #ffb224;
+  --state-urgent: #ff7d1a;
+  --state-failed: #ff4d4d;
+  --state-off: #64748b;
+  --state-ink: #1c1300;
+}
