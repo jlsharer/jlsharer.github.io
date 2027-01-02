@@ -1,0 +1,49 @@
+{
+  "version": "0.1.17",
+  "tag": "v0.1.17",
+  "date": "2027-01-02T18:08:25Z",
+  "files": {
+    "windows": [
+      {
+        "name": "Harness.hub_0.1.17_x64-setup.exe",
+        "size": 231040027,
+        "sha256": "bbf6eb9389ccbb49fbe27f49d1994a7cc19eb7a96f5c511364e225ffb048a62b",
+        "url": "https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_x64-setup.exe"
+      },
+      {
+        "name": "Harness.hub_0.1.17_x64_en-US.msi",
+        "size": 267822124,
+        "sha256": "f7bba3d1331bda3707a5dab3e04abb33f9cb616e75c8bb376de557de65215997",
+        "url": "https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_x64_en-US.msi"
+      }
+    ],
+    "mac": [
+      {
+        "name": "Harness.hub_0.1.17_aarch64.dmg",
+        "size": 179194386,
+        "sha256": "a52658431b46cb6fe418d08ab5827eb00c0857b16d8227b67304cd2cddbe66bb",
+        "url": "https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_aarch64.dmg"
+      }
+    ],
+    "linux": [
+      {
+        "name": "Harness.hub_0.1.17_amd64.AppImage",
+        "size": 203348472,
+        "sha256": "27d4f1b1a1dd729c5f1e8e0ec04bfee98d7396c7272f17e758d580fdf1aee893",
+        "url": "https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_amd64.AppImage"
+      },
+      {
+        "name": "Harness.hub_0.1.17_amd64.deb",
+        "size": 146779084,
+        "sha256": "65a9d1d43e295c1e738e722ffca3ff35b97abb9dc660253ba48b0c387a97c660",
+        "url": "https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_amd64.deb"
+      },
+      {
+        "name": "Harness.hub-0.1.17-1.x86_64.rpm",
+        "size": 146714332,
+        "sha256": "05a093c9a81244c9157102e208a6541b6484a24f2ae03fef1b22604e0c90af47",
+        "url": "https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub-0.1.17-1.x86_64.rpm"
+      }
+    ]
+  }
+}

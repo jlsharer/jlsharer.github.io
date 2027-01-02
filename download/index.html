@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Download Harness hub · Harness hub by Context-Optimized</title>
+<meta name="description" content="A desktop app that reads the session records of Claude Code, Codex and OpenCode, finds where tokens and money go to waste, and keeps only the changes the numbers prove.">
+<link rel="stylesheet" href="/styles/site.css">
+</head>
+<body>
+<div class="site">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-nav">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>
+<span>Harness hub <small>by Context-Optimized</small></span></a>
+<nav aria-label="Site"><a href="/">Home</a><a href="/tours/">Tours</a><a href="/features/">Features</a><a href="/guide/">Guide</a><a href="/resources/">Resources</a><a href="/download/" aria-current="page">Download</a><a href="/releases/">Releases</a><a href="/license/">License</a></nav>
+</header>
+<main id="main">
+<h1>Download Harness hub</h1>
+<p class="lede">Version 0.1.17, released January 2, 2027. Free to use; see the <a href="/license/">license</a>.</p>
+<section class="platforms"><article class="platform glass" data-platform="windows">
+<h3>Windows <span class="yours" data-yours-tag hidden>Your system</span></h3>
+<div class="file"><a href="https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_x64-setup.exe">Harness.hub_0.1.17_x64-setup.exe</a><span>220.3 MB</span><code>SHA-256 bbf6eb9389ccbb49fbe27f49d1994a7cc19eb7a96f5c511364e225ffb048a62b</code></div>
+<div class="file"><a href="https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_x64_en-US.msi">Harness.hub_0.1.17_x64_en-US.msi</a><span>255.4 MB</span><code>SHA-256 f7bba3d1331bda3707a5dab3e04abb33f9cb616e75c8bb376de557de65215997</code></div>
+
+</article>
+<article class="platform glass" data-platform="mac">
+<h3>macOS <span class="yours" data-yours-tag hidden>Your system</span></h3>
+<div class="file"><a href="https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_aarch64.dmg">Harness.hub_0.1.17_aarch64.dmg</a><span>170.9 MB</span><code>SHA-256 a52658431b46cb6fe418d08ab5827eb00c0857b16d8227b67304cd2cddbe66bb</code></div>
+<p class="fine">Apple Silicon only.</p>
+</article>
+<article class="platform glass" data-platform="linux">
+<h3>Linux <span class="yours" data-yours-tag hidden>Your system</span></h3>
+<div class="file"><a href="https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_amd64.AppImage">Harness.hub_0.1.17_amd64.AppImage</a><span>193.9 MB</span><code>SHA-256 27d4f1b1a1dd729c5f1e8e0ec04bfee98d7396c7272f17e758d580fdf1aee893</code></div>
+<div class="file"><a href="https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_amd64.deb">Harness.hub_0.1.17_amd64.deb</a><span>140.0 MB</span><code>SHA-256 65a9d1d43e295c1e738e722ffca3ff35b97abb9dc660253ba48b0c387a97c660</code></div>
+<div class="file"><a href="https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub-0.1.17-1.x86_64.rpm">Harness.hub-0.1.17-1.x86_64.rpm</a><span>139.9 MB</span><code>SHA-256 05a093c9a81244c9157102e208a6541b6484a24f2ae03fef1b22604e0c90af47</code></div>
+
+</article></section>
+<section>
+<h2>Install it</h2>
+<div class="guide-set" data-guide="windows">
+<h3>Windows</h3>
+<div class="paths"><article class="path glass">
+<h3>With the installer <span class="tag">recommended</span></h3>
+<p class="who">Download, open, done. No terminal needed.</p>
+<ol class="steps"><li>Open <strong>Harness.hub_0.1.17_x64-setup.exe</strong>.</li><li>Windows may say <em>“Windows protected your PC”</em>. Choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li><li>Open Harness hub from the Start menu; the Welcome finds your coding tools.</li></ol>
+<p class="warnbox">The installer is not signed by Microsoft yet, so SmartScreen warns the first time. The SHA-256 above lets you check the file.</p>
+</article>
+<article class="path glass">
+<h3>From a terminal</h3>
+<p class="who">One line; handy for setting up several machines.</p>
+<div class="cmd"><code data-prompt="PS&gt;" tabindex="0">irm https://jlsharer.github.io/install.ps1 | iex</code><button type="button" hidden>Copy</button></div>
+<ol class="steps"><li>Downloads the same installer as the button above.</li><li>Checks its SHA-256 and opens the installer for Windows review.</li><li>Follow the installer prompts to finish setup.</li></ol>
+<p class="fine"><a href="/install.ps1">Read the script</a> before you run it · winget later</p>
+</article></div>
+<article class="wsl glass">
+<div>
+<h3>Do your coding tools run in WSL?</h3>
+<p>Install the <strong>Windows app</strong>. The Windows app includes the Hub runtime for WSL.</p>
+<ol class="steps"><li>Install Harness hub for Windows.</li><li>In Welcome, choose the WSL distribution where your coding tools run.</li></ol>
+<p>The Hub starts in that distribution and reads its projects there. To move it later, open Configuration → Preferences → Where the Hub runs.</p>
+</div>
+<div class="welcome-step" aria-label="Sketch of the Welcome step">
+<span class="kicker">In the Welcome</span>
+<strong>Where do your coding tools live?</strong>
+<ul><li><span aria-hidden="true">○</span> Windows</li><li><span aria-hidden="true">◉</span> WSL: Ubuntu-24.04 <small>hub found</small></li><li><span aria-hidden="true">○</span> WSL: Debian <small>no hub yet</small></li></ul>
+<small>Change later in Configuration → Preferences → Where the Hub runs.</small>
+</div>
+</article>
+</div>
+<div class="guide-set" data-guide="mac">
+<h3>macOS</h3>
+<div class="paths"><article class="path glass">
+<h3>With the installer <span class="tag">recommended</span></h3>
+<p class="who">Download, open, done. No terminal needed.</p>
+<ol class="steps"><li>Open the <strong>.dmg</strong> and drag Harness hub to Applications.</li><li>The first time, macOS says it <em>cannot check the app</em>. Open <strong>System Settings → Privacy &amp; Security</strong> and choose <strong>Open Anyway</strong>.</li><li>Open it again; the Welcome takes it from there.</li></ol>
+<p class="warnbox">Not notarized by Apple yet, so Gatekeeper asks once.</p>
+</article>
+<article class="path glass">
+<h3>From a terminal</h3>
+<p class="who">One line; handy for setting up several machines.</p>
+<div class="cmd"><code data-prompt="%" tabindex="0">curl -fsSL https://jlsharer.github.io/install.sh | sh</code><button type="button" hidden>Copy</button></div>
+<ol class="steps"><li>Downloads the same installer as the button above.</li><li>Checks its SHA-256 against this release, then installs it.</li><li>Opens the app in Applications. macOS may ask you to review it first.</li></ol>
+<p class="fine"><a href="/install.sh">Read the script</a> before you run it · Homebrew later</p>
+</article></div>
+</div>
+<div class="guide-set" data-guide="linux">
+<h3>Linux</h3>
+<div class="paths"><article class="path glass">
+<h3>With the installer <span class="tag">recommended</span></h3>
+<p class="who">Download, open, done. No terminal needed.</p>
+<ol class="steps"><li>AppImage: make it executable (<em>Properties → Allow executing</em>), then open it.</li><li>Or open the <strong>.deb</strong> with your software center.</li><li>The Welcome finds your coding tools and projects.</li></ol>
+
+</article>
+<article class="path glass">
+<h3>From a terminal</h3>
+<p class="who">One line; handy for setting up several machines.</p>
+<div class="cmd"><code data-prompt="$" tabindex="0">curl -fsSL https://jlsharer.github.io/install.sh | sh</code><button type="button" hidden>Copy</button></div>
+<ol class="steps"><li>Downloads the same installer as the button above.</li><li>Checks its SHA-256 against this release, then installs it.</li><li>Picks the .deb or the AppImage for your system.</li></ol>
+<p class="fine"><a href="/install.sh">Read the script</a> before you run it · apt repository later</p>
+</article></div>
+</div>
+<div class="guide glass" data-guide="other" hidden><p>Harness hub is a desktop app for Windows, macOS and Linux. Open this page on the computer you code on, or pick a file above.</p></div>
+</section>
+</main>
+<footer class="footer">
+<span>Harness hub by Context-Optimized · free to use, all rights reserved · v0.1.17</span>
+<a href="/license/">License</a>
+<span>No cookies, no analytics.</span>
+</footer>
+</div>
+<script type="application/json" id="os-data">{"windows":{"button":"Download for Windows","fine":"Windows 10 or 11, 64-bit","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_x64-setup.exe"},"mac":{"button":"Download for macOS","fine":"macOS 13+, Apple Silicon","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_aarch64.dmg"},"linux":{"button":"Download for Linux","fine":"AppImage, x86-64","url":"https://github.com/jlsharer/jlsharer.github.io/releases/download/v0.1.17/Harness.hub_0.1.17_amd64.AppImage"},"other":{"button":"See all downloads","fine":"Desktop app for Windows, macOS and Linux","url":"/download/"}}</script>
+<script src="/os.js" defer></script>
+</body>
+</html>
